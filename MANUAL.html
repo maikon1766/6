@@ -1,0 +1,820 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANUAL</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:12px 16px 40px;color:#1f2230;background:#fffdf8}h1,h2,h3{line-height:1.25}h2{border-bottom:1px solid #e3ddc8;padding-bottom:4px}code{background:#f1ede0;padding:1px 5px;border-radius:4px;font:14px ui-monospace,Consolas,monospace}.bloco{border:1px solid #d9d2bb;border-radius:8px;margin:10px 0;overflow:hidden}.bloco-bar{display:flex;gap:6px;align-items:center;background:#efe9d6;padding:5px 8px;font:600 12px ui-monospace,monospace;color:#6b6450}.bloco-bar span{flex:1}.bloco-bar button,.topo button{font:600 13px system-ui,sans-serif;border:1px solid #8a7b45;background:#fff;color:#4a4020;border-radius:6px;padding:5px 9px;cursor:pointer}.bloco pre{margin:0;padding:10px;overflow-x:auto;background:#fbf9f2}.bloco pre code{background:none;padding:0;white-space:pre}.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid #e3ddc8;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f2e4}blockquote{margin:8px 0;padding:6px 12px;border-left:4px solid #c9b77a;background:#faf6e8}.topo{position:sticky;top:0;background:#fffdf8;padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #eee;margin-bottom:8px;z-index:2}a{color:#7a6526}</style></head><body><div class="topo"><button id="md-todos">📋 Copiar todos os blocos (56)</button></div><h1>SK Jurídico IA — Manual Completo v1.7.0</h1>
+<p><b>Versão:</b> 1.7.0 · <b>Data:</b> Maio 2026 · <b>Público:</b> Advogados e Operadores do Sistema<br>&lt;!-- Última atualização incremental: v1.3.0 — veja seção 2.0 --&gt;</p>
+<blockquote>Assistente jurídico com inteligência artificial para advogados brasileiros.<br>Gera petições, minutas e documentos jurídicos com formatação ABNT automática.<br>100% local — sem dependência de serviços externos proprietários.</blockquote>
+<hr>
+<h2>Índice</h2>
+<ol><li>[Visão Geral](#1-visão-geral)</li><li>[Novidades v1.6.0](#2-novidades-v160)</li><li>[Estrutura de Pastas](#3-estrutura-de-pastas)</li><li>[Instalação Local (sem Replit)](#4-instalação-local-sem-replit)</li><li>[Variáveis de Ambiente](#5-variáveis-de-ambiente)</li><li>[Como Usar o Assistente Principal](#6-como-usar-o-assistente-principal)</li><li>[Editor TipTap — Formatação ABNT Corrigida](#7-editor-tiptap--formatação-abnt-corrigida)</li><li>[Formatação ABNT Automática](#8-formatação-abnt-automática)</li><li>[Templates de Petição por Área do Direito](#9-templates-de-petição-por-área-do-direito)</li><li>[Modo Colaborativo — Múltiplos Advogados](#10-modo-colaborativo--múltiplos-advogados)</li><li>[Busca de Jurisprudência + Geração Automática de Peças](#11-busca-de-jurisprudência--geração-automática-de-peças)</li><li>[Calendário de Prazos Processuais](#12-calendário-de-prazos-processuais)</li><li>[Notificações Push de Movimentações](#13-notificações-push-de-movimentações)</li><li>[Assinatura Digital ICP-Brasil](#14-assinatura-digital-icp-brasil)</li><li>[Integração Nativa PJe](#15-integração-nativa-pje)</li><li>[Importação de Arquivos (PDF, DOCX, áudio, vídeo, imagens/OCR)](#16-importação-de-arquivos)</li><li>[Exportação para Word (DOCX) com Template](#17-exportação-para-word-docx-com-template)</li><li>[Biblioteca de Ementas](#18-biblioteca-de-ementas)</li><li>[Histórico de Gerações de IA](#19-histórico-de-gerações-de-ia)</li><li>[Busca de Jurisprudência — DataJud + STF + STJ + TST](#20-busca-de-jurisprudência)</li><li>[Assistente de Código Web](#21-assistente-de-código-web)</li><li>[Configurações — Chaves de API](#22-configurações--chaves-de-api)</li><li>[Dark Mode Azul-Marinho (Navy) — Alto Contraste](#23-dark-mode-azul-marinho-navy--alto-contraste)</li><li>[PWA — Instalação no Celular/Desktop](#24-pwa--instalação-no-celulardesktop)</li><li>[Google Drive — Envio de Documentos](#25-google-drive--envio-de-documentos)</li><li>[Integrações com Sistemas Judiciais](#26-integrações-com-sistemas-judiciais)</li><li>[Referência Completa da API](#27-referência-completa-da-api)</li><li>[Proteção por Senha](#28-proteção-por-senha)</li><li>[<b>Guia EAS — Build APK via Expo Cloud (sem Android Studio)</b>](#29-guia-eas--build-apk-via-expo-cloud)</li><li>[<b>Guia Capacitor — Build APK Local (Android Studio)</b>](#30-guia-capacitor--build-apk-local)</li><li>[<b>Guia Desktop — Executável Electron (Windows/macOS/Linux)</b>](#31-guia-desktop--executável-electron)</li><li>[GitHub Actions — CI/CD Automático](#32-github-actions--cicd-automático)</li><li>[Troubleshooting](#33-troubleshooting)</li><li>[Roadmap Futuro](#34-roadmap-futuro)</li></ol>
+<hr>
+<h2>1. Visão Geral</h2>
+<p>O <b>SK Jurídico</b> é um assistente jurídico com IA voltado para advogados brasileiros. Ele gera petições, minutas, pareceres e outros documentos jurídicos com formatação ABNT automática, usando modelos de linguagem como Gemini, OpenAI, Groq, Perplexity e qualquer provedor compatível com OpenAI.</p>
+<p><b>Princípio fundamental:</b> todas as chaves de API são configuradas pelo próprio usuário. O sistema nunca usa chaves de terceiros, garantindo privacidade e controle total sobre os dados.</p>
+<h3>Arquitetura geral</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="0">📋 Copiar</button><button data-rodar="0" class="so-app">▶ Terminal</button></div><pre><code>Usuário ──► Frontend React/Vite (porta configurável via PORT)
+                │
+                ▼
+           API Express 5 (porta 8080 ou PORT)
+                │
+         ┌──────┴───────┐
+         ▼              ▼
+   PostgreSQL      FileStorage (JSON)
+   (produção)      (LOCAL_MODE=1 ou ELECTRON_MODE=1)</code></pre></div>
+<hr>
+<h2>2.0 Novidades v1.3.0 — Melhorias de Maio 2026</h2>
+<p>Esta versão implementa 13 melhorias consolidadas no produto.</p>
+<h3>2.0.1 Dark Mode Azul-Marinho Navy (T002)</h3>
+<p>O modo escuro utiliza um tema <b>azul-marinho profissional</b> (WCAG AA):</p>
+<ul><li><code>--background: 222 32% 9%</code> — azul-marinho muito escuro</li><li><code>--primary: 213 94% 55%</code> — azul elétrico (botões/destaques)</li><li><code>--foreground: 210 40% 94%</code> — branco-azulado (contraste ≥ 7:1)</li><li>SplashScreen Capacitor: <code>backgroundColor: &quot;#0d1526&quot;</code> com spinner <code>&quot;#3b82f6&quot;</code></li></ul>
+<p>Ative em qualquer tela clicando no ícone 🌙 no canto superior direito.</p>
+<h3>2.0.2 TipTap: Botão ABNT e CSS Variables (T003)</h3>
+<ul><li>Novo botão <b>ABNT</b> na barra de ferramentas do editor: reformata todo o documento para justificado com um clique.</li><li>Toolbar e área de edição agora usam CSS variables (<code>bg-card</code>, <code>bg-muted/50</code>) em vez de cores hardcoded zinc — garantindo compatibilidade com qualquer tema.</li><li>Tabelas no editor têm estilos dark mode corretos.</li></ul>
+<h3>2.0.3 OCR Local — Tesseract.js (T012)</h3>
+<p>Instalado o <code>tesseract.js v5</code> no servidor. Quando uma imagem é enviada <b>sem</b> chave Google Vision configurada:</p>
+<ol><li>Tenta OCR automático local (PT/EN) com Tesseract.js — sem custo, sem API</li><li>Só exibe instrução de fallback se o OCR não extrair texto suficiente</li></ol>
+<h3>2.0.4 Upload: Mensagem de Áudio/Vídeo Melhorada (T001)</h3>
+<p>Ao importar áudio/vídeo, o texto extraído agora inclui:</p>
+<ul><li>Tamanho do arquivo e aviso para arquivos &gt; 25 MB</li><li>Instruções passo-a-passo numeradas para usar o botão &quot;Transcrever Áudio&quot;</li><li>Lista dos provedores compatíveis (OpenAI Whisper, Groq Whisper, Custom)</li></ul>
+<h3>2.0.5 Busca de Jurisprudência: IA Integrada (T006)</h3>
+<p>A busca por IA em <code>/jurisprudencia</code> usa exclusivamente as chaves do próprio usuário (configuradas em Configurações → Chaves IA). Configure pelo menos uma chave (Gemini, OpenAI ou Custom) para usar busca enriquecida por IA. A busca no DataJud CNJ funciona sem IA.</p>
+<h3>2.0.6 Configurações — DB Panel (T004)</h3>
+<p>Aba <b>Banco de Dados</b> em Configurações com:</p>
+<ul><li>Status de conexão em tempo real</li><li>Teste de nova URL (Neon, Supabase, Railway, Render)</li><li>Listagem de tabelas</li><li>Executor de queries SQL (apenas SELECT)</li><li>Guia de configuração Neon gratuito</li></ul>
+<h3>2.0.7 Configurações — Auto-Detecção de Chave (T005)</h3>
+<p>Aba <b>Detectar</b> em Configurações: cole qualquer chave de API e o sistema identifica automaticamente o provedor pelo prefixo (<code>AIza</code>, <code>sk-</code>, <code>gsk_</code>, <code>pplx-</code>, <code>xai-</code>, <code>cDZH</code>, etc.).</p>
+<h3>2.0.8 Configurações — Integrações Jurídicas (T011)</h3>
+<p>Aba <b>Tribunais</b> em Configurações com suporte a:</p>
+<ul><li><b>e-SAJ</b> (TJSP, TJBA, TJSC, TJCE)</li><li><b>PROJUDI</b> (TJGO, TJPR, TJAM e outros)</li><li><b>SEEU</b> — execução penal unificada</li><li><b>eProc</b> (TRF4, TRF5 e tribunais federais)</li><li><b>PJud</b> (STJ)</li><li><b>PDPJ/CNJ</b></li></ul>
+<h3>2.0.9 SyncStorage Local (T009)</h3>
+<p><code>lib/sync-storage</code> implementado com:</p>
+<ul><li>IndexedDB como armazenamento primário</li><li>localStorage como fallback automático</li><li>Stores: <code>kv</code> (chave-valor), <code>documents</code> (docs offline), <code>history</code> (histórico IA)</li><li><code>initSyncStorage()</code> migra localStorage → IndexedDB na inicialização</li></ul>
+<h3>2.0.10 Capacitor — Config APK Android/iOS (T010)</h3>
+<p><code>capacitor.config.ts</code> criado na raiz com:</p>
+<ul><li><code>appId: &quot;com.skjuridico.app&quot;</code> · <code>appName: &quot;SK Jurídico IA&quot;</code></li><li>Suporte a <code>SERVER_URL</code> para APK conectar a servidor remoto</li><li>SplashScreen azul-marinho (<code>#0d1526</code>), StatusBar escura, Keyboard resize</li><li>Build options: <code>releaseType: &quot;APK&quot;</code></li></ul>
+<p>Para build APK:</p>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="1">📋 Copiar</button><button data-rodar="1" class="so-app">▶ Terminal</button></div><pre><code>export SERVER_URL=https://seu-servidor.seu-dominio.com.br
+npx cap sync android
+npx cap open android   # Android Studio → Build → Generate Signed APK</code></pre></div>
+<h3>2.0.11 Template Export DOCX (T007)</h3>
+<p>Exportação Word com template funcional:</p>
+<ul><li>Lê template do banco de dados pelo <code>templateId</code></li><li>Substitui variáveis <code>{{CAMPO}}</code> no cabeçalho</li><li>Adiciona cabeçalho do template → título → conteúdo ABNT</li><li>Margens ABNT: 3cm esquerda/cima, 2cm direita/baixo</li><li>Fonte Times New Roman 12pt, espaçamento 1,5 (linha 360 twips)</li></ul>
+<h3>2.0.12 Mobile CSS Melhorias (T008)</h3>
+<ul><li>Toolbar TipTap: botões com <code>min-height: 2.5rem</code> em mobile</li><li>Textarea: <code>font-size: 16px</code> — previne zoom iOS</li><li>Tablist rolável horizontalmente sem scrollbar visível</li><li>Tabelas no editor com suporte a dark mode via CSS variables</li></ul>
+<hr>
+<h2>2. Novidades v1.6.0</h2>
+<h3>2.1 Correção — Formatação TipTap: Títulos e Subtítulos</h3>
+<p><b>Problema corrigido:</b> os títulos H1/H2/H3 inseridos via barra de ferramentas TipTap estavam sendo exibidos com alinhamento centralizado, contrariando a norma ABNT NBR 6022.</p>
+<p><b>Correção aplicada:</b></p>
+<ul><li><code>defaultAlignment</code> do <code>TextAlign</code> alterado de <code>&quot;justify&quot;</code> para <code>&quot;left&quot;</code> — todos os headings iniciam alinhados à esquerda.</li><li>CSS explícito adicionado: H1 (maiúsculas + negrito + esquerda), H2 (maiúsculas + negrito + esquerda), H3 (negrito + esquerda).</li><li><code>legal-formatter.ts</code> atualizado: seções em caixa alta usam <code>text-align: left</code>, seguindo ABNT NBR 6022 §5.3.</li></ul>
+<h3>2.2 Dark Mode — Azul-Marinho Navy (v1.7.0)</h3>
+<p>O tema escuro utiliza a paleta <b>azul-marinho profissional</b> (WCAG AA) com alto contraste:</p>
+<ul><li><code>--foreground: 210 40% 94%</code> — branco-azulado (razão ≥ 7:1 sobre o fundo)</li><li><code>--muted-foreground: 215 20% 65%</code> — texto secundário legível (razão ≥ 4.5:1)</li><li><code>--background: 222 32% 9%</code> — azul-marinho profundo</li><li><code>--primary: 213 94% 55%</code> — azul elétrico, legível sobre fundo escuro</li></ul>
+<h3>2.3 Novo — Modo Colaborativo: Múltiplos Advogados em Tempo Real</h3>
+<p>Múltiplos advogados editam o mesmo documento simultaneamente via <b>Server-Sent Events (SSE)</b> — sem WebSocket externo, funciona em qualquer rede HTTP.</p>
+<p>Funcionalidades:</p>
+<ul><li>Criar salas nomeadas e compartilhar por ID ou link</li><li>Avatares coloridos únicos por colaborador</li><li>Sincronização automática a cada 500ms de inatividade</li><li>Histórico das últimas 50 versões por sala</li><li>Salas persistem por 2h após o último acesso</li></ul>
+<h3>2.4 Novo — Templates por Área do Direito (21 templates)</h3>
+<p>7 áreas: Cível, Criminal, Trabalhista, Família, Previdenciário, Tributário, Constitucional.<br>3 templates por área = 21 templates pré-configurados prontos para uso.</p>
+<h3>2.5 Novo — Geração Automática de Peças com Jurisprudência</h3>
+<p>Integra busca no DataJud CNJ, STF, STJ e TST com geração: selecione julgados relevantes e a IA gera a petição citando-os diretamente.</p>
+<h3>2.6 Novo — Calendário de Prazos: Vista Mensal</h3>
+<ul><li>Visualização por calendário mensal ou lista cronológica</li><li>Cores por status: verde (cumprido), amarelo (próximo ≤48h), vermelho (vencido)</li></ul>
+<h3>2.7 Novo — Notificações Push PWA/FCM</h3>
+<ul><li>Service Worker v1.6.0 com suporte a Web Push API</li><li>Alertas de prazos vencendo em 48h</li><li>Funciona com o app fechado (via PWA instalado)</li></ul>
+<h3>2.8 Novo — Assinatura Digital ICP-Brasil Aprimorada</h3>
+<ul><li>Integração BirdID e VIDaaS (certificado em nuvem)</li><li>Hash SHA-256 do documento, exportação assinada em PDF</li></ul>
+<h3>2.9 Novo — Integração PJe OAuth + Peticionamento Automatizado</h3>
+<ul><li>Autenticação OAuth 2.0 com o PJe</li><li>Consulta de processos por número CNJ</li><li>Upload de petições diretamente ao processo (TJ, TRF, TRT, TST)</li></ul>
+<hr>
+<h2>3. Estrutura de Pastas</h2>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="2">📋 Copiar</button><button data-rodar="2" class="so-app">▶ Terminal</button></div><pre><code>sk-juridico/
+├── artifacts/
+│   ├── api-server/                  # Backend Express 5
+│   │   └── src/routes/
+│   │       ├── ai.ts                # Geração IA com streaming SSE
+│   │       ├── colaborativo.ts      # Modo colaborativo SSE+REST ← NOVO v1.6.0
+│   │       ├── prazos.ts            # Calendário + FCM push
+│   │       ├── assinatura.ts        # Assinatura digital ICP-Brasil
+│   │       ├── pje.ts               # Integração PJe OAuth
+│   │       ├── jurisprudencia.ts    # DataJud CNJ + STF/STJ/TST
+│   │       ├── crud.ts              # Ementas, histórico, templates
+│   │       ├── settings.ts          # Chaves de API
+│   │       ├── upload.ts            # Upload PDF/DOCX/OCR/áudio
+│   │       ├── integracoes.ts       # e-SAJ, PROJUDI, SEEU, eProc
+│   │       └── extra.ts             # Exportação DOCX, Drive
+│   ├── assistente-juridico/         # Frontend React + Vite
+│   │   └── src/pages/
+│   │       ├── legal-assistant.tsx  # Página principal
+│   │       ├── colaborativo.tsx     # Modo colaborativo ← NOVO v1.6.0
+│   │       ├── templates-juridicos.tsx # 21 templates por área
+│   │       ├── prazos.tsx           # Calendário de prazos
+│   │       ├── assinatura.tsx       # Assinatura ICP-Brasil
+│   │       ├── pje.tsx              # Portal PJe
+│   │       └── jurisprudencia.tsx   # Busca jurisprudência
+│   └── desktop/                     # Electron (executável nativo)
+│       ├── main.js                  # Processo principal
+│       ├── preload.js               # Bridge segura
+│       └── package.json
+├── lib/db/src/schema/index.ts       # Schema Drizzle ORM
+├── scripts/
+│   ├── build-zips-v160.sh          # Gera 4 ZIPs ← NOVO v1.6.0
+│   ├── build-eas.sh                # Build via EAS Cloud
+│   ├── build-desktop.sh            # Build Electron
+│   └── export-zip.sh               # ZIP genérico
+└── MANUAL.md                        # Este manual</code></pre></div>
+<hr>
+<h2>4. Instalação Local (sem Replit)</h2>
+<h3>Pré-requisitos</h3>
+<div class="tab"><table><thead><tr><th>Ferramenta</th><th>Versão mínima</th><th>Instalação</th></tr></thead><tbody><tr><td>Node.js</td><td>20+</td><td>https://nodejs.org</td></tr><tr><td>pnpm</td><td>9+</td><td><code>npm install -g pnpm</code></td></tr><tr><td>PostgreSQL</td><td>14+</td><td>https://www.postgresql.org</td></tr></tbody></table></div>
+<blockquote><b>Sem banco de dados?</b> Use <code>LOCAL_MODE=1</code> — os dados são salvos em arquivo JSON local.</blockquote>
+<h3>Passo a passo</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="3">📋 Copiar</button><button data-rodar="3" class="so-app">▶ Terminal</button></div><pre><code># 1. Extrair / clonar o projeto
+unzip sk-juridico-v1.6.0-fonte.zip
+cd sk-juridico-v1.6.0-fonte
+
+# 2. Instalar dependências
+pnpm install
+
+# 3. Configurar variáveis de ambiente
+cat &gt; .env &lt;&lt; EOF
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/sk_juridico
+SESSION_SECRET=troque-por-string-aleatoria-longa
+# Ou para uso sem banco:
+# LOCAL_MODE=1
+EOF
+
+# 4. Aplicar schema no banco
+pnpm --filter @workspace/db run push
+
+# 5. Iniciar em desenvolvimento
+# Terminal 1:
+pnpm --filter @workspace/api-server run dev
+# Terminal 2:
+pnpm --filter @workspace/assistente-juridico run dev
+
+# 6. Acessar
+# http://localhost:3000</code></pre></div>
+<hr>
+<h2>5. Variáveis de Ambiente</h2>
+<div class="bloco"><div class="bloco-bar"><span>env</span><button data-copiar="4">📋 Copiar</button></div><pre><code># ── Banco de dados ──────────────────────────────────────────────────────────
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/sk_juridico
+
+# Sem banco (dados em arquivo JSON):
+LOCAL_MODE=1
+LOCAL_DATA_PATH=./dados-juridico.json   # opcional
+
+# ── Segurança ─────────────────────────────────────────────────────────────
+SESSION_SECRET=string-aleatoria-longa-aqui
+
+# ── Servidor ──────────────────────────────────────────────────────────────
+PORT=8080
+NODE_ENV=production
+
+# ── Modo Desktop (Electron) ───────────────────────────────────────────────
+ELECTRON_MODE=1
+ELECTRON_DATA_PATH=/caminho/dados.json
+
+# ── Push Notifications (opcional) ────────────────────────────────────────
+FCM_PROJECT_ID=seu-projeto-firebase
+FCM_SERVER_KEY=sua-chave-fcm
+
+# ── DataJud CNJ (opcional, melhora busca jurisprudência) ─────────────────
+DATAJUD_API_KEY=sua-chave-datajud</code></pre></div>
+<blockquote><b>Chaves de IA</b> (Gemini, OpenAI, Groq, etc.) são configuradas pela interface gráfica em <b>Configurações</b>, não no <code>.env</code>. Cada usuário usa suas próprias chaves.</blockquote>
+<hr>
+<h2>6. Como Usar o Assistente Principal</h2>
+<h3>Fluxo básico</h3>
+<ol><li>Cole texto do cliente, fatos do caso ou dados relevantes no painel esquerdo</li><li>Selecione o tipo de ação (gerar minuta, resumir, revisar, etc.)</li><li>Clique em <b>Gerar com IA</b></li><li>O documento aparece no editor TipTap com formatação ABNT automática</li><li>Refine via painel de chat à direita</li><li>Exporte para DOCX com o botão de download</li></ol>
+<h3>Ações disponíveis</h3>
+<div class="tab"><table><thead><tr><th>Ação</th><th>Descrição</th></tr></thead><tbody><tr><td>Gerar Minuta</td><td>Petição/documento completo a partir dos fatos</td></tr><tr><td>Resumir</td><td>Condensa texto longo em pontos principais</td></tr><tr><td>Revisar</td><td>Corrige erros e melhora redação jurídica</td></tr><tr><td>Simplificar</td><td>Reescreve em linguagem mais clara</td></tr><tr><td>Analisar</td><td>Avalia pontos fortes/fracos do argumento</td></tr><tr><td>Refinar</td><td>Melhora o documento já no editor</td></tr><tr><td>Modo Estrito</td><td>Geração objetiva e técnica</td></tr><tr><td>Modo Redação</td><td>Estilo formal acadêmico ABNT</td></tr><tr><td>Modo Interativo</td><td>IA faz perguntas de esclarecimento antes de gerar</td></tr></tbody></table></div>
+<hr>
+<h2>7. Editor TipTap — Formatação ABNT Corrigida</h2>
+<h3>Correções v1.6.0</h3>
+<p><b>Antes (bug):</b> todos os títulos H1/H2/H3 apareciam centralizados ao serem inseridos via barra de ferramentas.</p>
+<p><b>Após (correto — ABNT NBR 6022):</b></p>
+<div class="tab"><table><thead><tr><th>Nível</th><th>Alinhamento</th><th>Caixa</th><th>Peso</th></tr></thead><tbody><tr><td>H1</td><td>Esquerda</td><td>MAIÚSCULAS</td><td>Negrito</td></tr><tr><td>H2</td><td>Esquerda</td><td>MAIÚSCULAS</td><td>Negrito</td></tr><tr><td>H3</td><td>Esquerda</td><td>Normal</td><td>Negrito</td></tr><tr><td>Parágrafos</td><td>Justificado</td><td>Normal</td><td>Normal</td></tr></tbody></table></div>
+<h3>Como funciona internamente</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="5">📋 Copiar</button><button data-rodar="5" class="so-app">▶ Terminal</button></div><pre><code>TextAlign.configure({
+  defaultAlignment: &quot;left&quot;,      ← corrigido (era &quot;justify&quot;)
+  alignments: [&quot;left&quot;,&quot;center&quot;,&quot;right&quot;,&quot;justify&quot;],
+})</code></pre></div>
+<div class="bloco"><div class="bloco-bar"><span>css</span><button data-copiar="6">📋 Copiar</button></div><pre><code>/* CSS aplicado automaticamente */
+[&amp;_.ProseMirror_h1]:text-left [&amp;_.ProseMirror_h1]:uppercase
+[&amp;_.ProseMirror_h2]:text-left [&amp;_.ProseMirror_h2]:uppercase
+[&amp;_.ProseMirror_h3]:text-left</code></pre></div>
+<h3>Barra de ferramentas</h3>
+<div class="tab"><table><thead><tr><th>Controle</th><th>Função</th><th>Atalho</th></tr></thead><tbody><tr><td><b>N</b></td><td>Negrito</td><td>Ctrl+B</td></tr><tr><td><i>I</i></td><td>Itálico</td><td>Ctrl+I</td></tr><tr><td>U̲</td><td>Sublinhado</td><td>Ctrl+U</td></tr><tr><td>🖊</td><td>Realce colorido</td><td>—</td></tr><tr><td>Tamanho</td><td>Fonte em pt</td><td>—</td></tr><tr><td>H1 H2 H3</td><td>Títulos</td><td>—</td></tr><tr><td>≡ =</td><td>Alinhamento</td><td>—</td></tr><tr><td>🔗</td><td>Inserir link</td><td>—</td></tr><tr><td>⊞</td><td>Tabela</td><td>—</td></tr><tr><td>🎨</td><td>Cor do texto</td><td>—</td></tr></tbody></table></div>
+<hr>
+<h2>8. Formatação ABNT Automática</h2>
+<p>O arquivo <code>legal-formatter.ts</code> converte o texto da IA em HTML formatado ABNT:</p>
+<div class="tab"><table><thead><tr><th>Elemento</th><th>Estilo aplicado</th></tr></thead><tbody><tr><td>Parágrafos</td><td><code>text-indent: 4cm</code>, <code>text-align: justify</code>, <code>line-height: 1.5</code></td></tr><tr><td>Seções (ALL CAPS)</td><td><code>text-align: left</code>, negrito, maiúsculas, sem recuo ← <b>corrigido v1.6.0</b></td></tr><tr><td>Citações longas</td><td>recuo 4cm bilateral, fonte 10pt, itálico</td></tr><tr><td>Fecho (<code>Nestes termos...</code>)</td><td>sem recuo, justificado</td></tr><tr><td>Local e data</td><td>alinhado à direita</td></tr></tbody></table></div>
+<h3>Seções reconhecidas automaticamente</h3>
+<p><code>DOS FATOS</code>, <code>DO DIREITO</code>, <code>DA JURISPRUDÊNCIA</code>, <code>DOS PEDIDOS</code>, <code>EXMO. SR. DR.</code>, <code>EXCELENTÍSSIMO</code>, <code>DA COMPETÊNCIA</code>, <code>DA LEGITIMIDADE</code>, <code>DA FUNDAMENTAÇÃO JURÍDICA</code>, e outros padrões ABNT.</p>
+<hr>
+<h2>9. Templates de Petição por Área do Direito</h2>
+<p>Acesse via botão <b>Templates</b> na navegação superior → <code>/templates</code>.</p>
+<h3>21 Templates disponíveis</h3>
+<div class="tab"><table><thead><tr><th>Área</th><th>Templates</th></tr></thead><tbody><tr><td>🏛️ Cível</td><td>Petição Inicial, Contestação, Recurso de Apelação</td></tr><tr><td>⚖️ Criminal</td><td>Habeas Corpus, Queixa-crime, Embargos de Declaração</td></tr><tr><td>👷 Trabalhista</td><td>Reclamação Trabalhista, Recurso Ordinário, Acordo Extrajudicial</td></tr><tr><td>👨‍👩‍👧 Família</td><td>Divórcio Consensual, Guarda e Alimentos, Inventário</td></tr><tr><td>🏥 Previdenciário</td><td>Concessão de Aposentadoria, Revisão de Benefício, BPC/LOAS</td></tr><tr><td>💰 Tributário</td><td>Mandado de Segurança, Repetição de Indébito, Impugnação ao Lançamento</td></tr><tr><td>🇧🇷 Constitucional</td><td>ADI, Mandado de Injunção, ADPF</td></tr></tbody></table></div>
+<h3>Como usar</h3>
+<ol><li>Acesse <b>Templates</b> no menu</li><li>Selecione a área e clique no template</li><li>Clique em <b>Usar Template</b> — o assistente é preenchido automaticamente</li><li>Adicione os fatos do caso e clique <b>Gerar com IA</b></li></ol>
+<hr>
+<h2>10. Modo Colaborativo — Múltiplos Advogados</h2>
+<p>Acesse via botão <b>Colaborar</b> (👥) na navegação → <code>/colaborativo</code>.</p>
+<h3>Como funciona</h3>
+<p>Usa <b>Server-Sent Events (SSE)</b> nativos do HTTP. Sem WebSocket externo, sem dependência extra — funciona em qualquer rede onde HTTP funcione.</p>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="7">📋 Copiar</button><button data-rodar="7" class="so-app">▶ Terminal</button></div><pre><code>Advogado A ──► POST /api/collab/rooms/:id/update ──► Servidor
+                                                          │
+Advogado B ◄── SSE event: doc-updated ◄──────────────────┘</code></pre></div>
+<h3>Criar e compartilhar uma sala</h3>
+<ol><li>Informe seu <b>nome na sessão</b> (ex: <code>Dr. João Silva</code>)</li><li>Clique em <b>Nova sala colaborativa</b> e dê um nome</li><li>Copie o <b>ID</b> ou o <b>link</b> e envie para os colegas</li><li>Cada colega acessa pelo link ou inserindo o ID</li></ol>
+<h3>Recursos</h3>
+<ul><li>Avatares coloridos únicos por colaborador (10 cores distintas)</li><li>Sincronização automática 500ms após parar de digitar</li><li>Histórico das últimas 50 versões</li><li>Salas ativas por 2h após o último acesso</li></ul>
+<h3>API do modo colaborativo</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="8">📋 Copiar</button><button data-rodar="8" class="so-app">▶ Terminal</button></div><pre><code>GET    /api/collab/rooms                    — Lista salas ativas
+POST   /api/collab/rooms                    — Cria sala (body: {name, doc?})
+GET    /api/collab/rooms/:id                — Estado da sala + documento
+POST   /api/collab/rooms/:id/join           — Entrar (body: {name}) → retorna userId, color
+POST   /api/collab/rooms/:id/update         — Atualizar doc (body: {userId, html})
+GET    /api/collab/rooms/:id/events         — SSE stream (?userId=...)
+GET    /api/collab/rooms/:id/history        — Histórico de versões
+DELETE /api/collab/rooms/:id/leave          — Sair (body: {userId})</code></pre></div>
+<hr>
+<h2>11. Busca de Jurisprudência + Geração Automática de Peças</h2>
+<p>Acesse via <b>Jurisprudência</b> no menu → <code>/jurisprudencia</code>.</p>
+<h3>Fontes de busca</h3>
+<div class="tab"><table><thead><tr><th>Fonte</th><th>Base</th><th>Gratuito</th></tr></thead><tbody><tr><td>DataJud CNJ</td><td>Nacional (todos os tribunais)</td><td>Com chave gratuita</td></tr><tr><td>STF</td><td>Supremo Tribunal Federal</td><td>Sim</td></tr><tr><td>STJ</td><td>Superior Tribunal de Justiça</td><td>Sim</td></tr><tr><td>TST</td><td>Tribunal Superior do Trabalho</td><td>Sim</td></tr><tr><td>TJSP</td><td>Tribunal de Justiça de São Paulo</td><td>Sim</td></tr></tbody></table></div>
+<h3>Gerar peça com jurisprudência</h3>
+<ol><li>Faça uma busca por tema (ex: &quot;responsabilidade civil dano moral&quot;)</li><li>Selecione os julgados relevantes com o checkbox</li><li>Clique em <b>Gerar Peça com esta Jurisprudência</b></li><li>O sistema inclui as ementas no prompt de IA automaticamente</li><li>A petição é gerada citando os julgados reais selecionados</li></ol>
+<hr>
+<h2>12. Calendário de Prazos Processuais</h2>
+<p>Acesse via <b>Prazos</b> no menu → <code>/prazos</code>.</p>
+<h3>Criando um prazo</h3>
+<ol><li>Clique em <b>Novo Prazo</b></li><li>Informe: tipo, número do processo, data/hora, descrição</li><li>Salve — aparece no calendário e na lista</li></ol>
+<h3>Status dos prazos</h3>
+<div class="tab"><table><thead><tr><th>Cor</th><th>Status</th><th>Critério</th></tr></thead><tbody><tr><td>🟢 Verde</td><td>Cumprido</td><td>Marcado como concluído</td></tr><tr><td>🟡 Amarelo</td><td>Próximo</td><td>Vence em ≤ 48 horas</td></tr><tr><td>🔴 Vermelho</td><td>Vencido</td><td>Data passou</td></tr><tr><td>⚪ Branco</td><td>A prazo</td><td>Dentro do prazo</td></tr></tbody></table></div>
+<h3>API de prazos</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="9">📋 Copiar</button><button data-rodar="9" class="so-app">▶ Terminal</button></div><pre><code>GET    /api/prazos              — Lista todos
+POST   /api/prazos              — Cria prazo
+PUT    /api/prazos/:id          — Atualiza
+DELETE /api/prazos/:id          — Remove
+PUT    /api/prazos/:id/status   — Marca como cumprido
+POST   /api/prazos/fcm/token    — Registra token push
+POST   /api/prazos/fcm/test     — Envia notificação de teste
+GET    /api/prazos/alertas      — Prazos vencendo em 48h</code></pre></div>
+<hr>
+<h2>13. Notificações Push de Movimentações</h2>
+<h3>Pré-requisito: projeto Firebase</h3>
+<ol><li>Acesse https://console.firebase.google.com</li><li>Crie um projeto → <b>Cloud Messaging</b> → copie <b>Server Key</b> e <b>Project ID</b></li><li>Configure em <b>Configurações → Firebase FCM</b></li></ol>
+<h3>Ativar no navegador</h3>
+<ol><li>Abra o SK Jurídico em HTTPS (obrigatório para push API)</li><li>Vá em <b>Prazos → Configurar Notificações</b></li><li>Autorize as notificações do navegador</li><li>O token FCM é registrado automaticamente</li></ol>
+<h3>Como funciona o Service Worker v1.6.0</h3>
+<ul><li>Cache offline de assets estáticos</li><li>Recebimento de push em background (app fechado)</li><li>Clique na notificação → abre a página de prazos diretamente</li><li>Atualização automática quando nova versão é disponibilizada</li></ul>
+<hr>
+<h2>14. Assinatura Digital ICP-Brasil</h2>
+<p>Acesse via <b>Assinatura</b> no menu → <code>/assinatura</code>.</p>
+<h3>Provedores suportados</h3>
+<div class="tab"><table><thead><tr><th>Provedor</th><th>Tipo</th><th>Requer</th></tr></thead><tbody><tr><td>BirdID</td><td>Nuvem</td><td>Conta + chave API</td></tr><tr><td>VIDaaS</td><td>Nuvem</td><td>Conta + chave API</td></tr><tr><td>Token USB</td><td>Local</td><td>Certificado A3</td></tr></tbody></table></div>
+<h3>Fluxo de assinatura (BirdID/VIDaaS)</h3>
+<ol><li>Configure a chave do provedor em <b>Configurações → Assinatura Digital</b></li><li>Abra o documento no editor</li><li>Clique em <b>Assinar Documento</b> → selecione o provedor</li><li>O sistema gera o hash SHA-256 do HTML do documento</li><li>A assinatura CMS/PKCS#7 é retornada e salva</li><li>Exporte o documento assinado em PDF</li></ol>
+<h3>API de assinatura</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="10">📋 Copiar</button><button data-rodar="10" class="so-app">▶ Terminal</button></div><pre><code>POST   /api/assinatura/hash         — Gera hash SHA-256
+POST   /api/assinatura/assinar      — Envia para o provedor
+GET    /api/assinatura              — Lista documentos assinados
+GET    /api/assinatura/:id/status   — Verifica status
+DELETE /api/assinatura/:id          — Remove</code></pre></div>
+<hr>
+<h2>15. Integração Nativa PJe</h2>
+<p>Acesse via <b>PJe</b> no menu → <code>/pje</code>.</p>
+<h3>Tribunais suportados</h3>
+<p>TJ (qualquer estado), TRF 1-6, TRT (qualquer região), TST.</p>
+<h3>Configurar OAuth</h3>
+<ol><li>Em <b>Configurações → PJe</b>, informe:</li><li>URL base do tribunal (ex: <code>https://pje.tjsp.jus.br/pje</code>)</li><li>Client ID e Client Secret OAuth</li><li>Clique em <b>Autenticar</b> → complete o login no portal do tribunal</li><li>O token de acesso é salvo automaticamente</li></ol>
+<h3>Peticionamento</h3>
+<ol><li>Consulte o processo pelo número CNJ</li><li>Selecione o tipo de peça</li><li>O documento do editor é enviado diretamente ao PJe</li><li>Receba a confirmação de protocolo</li></ol>
+<h3>API PJe</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="11">📋 Copiar</button><button data-rodar="11" class="so-app">▶ Terminal</button></div><pre><code>GET/POST /api/pje/config
+POST     /api/pje/auth
+GET      /api/pje/processos/:numero
+POST     /api/pje/processos/:numero/peticionar</code></pre></div>
+<hr>
+<h2>16. Importação de Arquivos</h2>
+<p>Clique em <b>Importar</b> ou arraste o arquivo para a área de texto.</p>
+<div class="tab"><table><thead><tr><th>Formato</th><th>Extração</th><th>Limite</th></tr></thead><tbody><tr><td>PDF</td><td>pdfjs-dist</td><td>150 MB</td></tr><tr><td>DOCX</td><td>mammoth</td><td>150 MB</td></tr><tr><td>TXT, HTML, XML</td><td>nativo</td><td>150 MB</td></tr><tr><td>PNG, JPG, BMP, TIFF, WebP</td><td>Tesseract.js OCR</td><td>10 MB</td></tr><tr><td>MP3, M4A, WAV</td><td>Transcrição via IA</td><td>25 MB</td></tr><tr><td>MP4, MOV, WebM</td><td>Extração + transcrição</td><td>100 MB</td></tr></tbody></table></div>
+<p><b>OCR local (sem custo):</b> Tesseract.js processa imagens no servidor, sem enviar para terceiros. Para PDFs escaneados, ativa automaticamente se o texto extraído for insuficiente.</p>
+<hr>
+<h2>17. Exportação para Word (DOCX) com Template</h2>
+<p>Clique em <b>Exportar DOCX</b> no editor.</p>
+<h3>Configurar template</h3>
+<p>Em <b>Configurações → Template de Documento</b>:</p>
+<ul><li>Cabeçalho: nome do escritório, endereço, OAB, telefone</li><li>Rodapé: texto + número de página automático</li><li>Fonte: Times New Roman 12pt (padrão)</li><li>Margens: 3cm superior/esquerda, 2cm inferior/direita (CNJ)</li></ul>
+<h3>Resultado</h3>
+<ul><li>Times New Roman 12pt, recuo 4cm, espaçamento 1,5</li><li>Títulos MAIÚSCULAS + negrito</li><li>Cabeçalho com logo do escritório</li><li>Numeração automática de páginas</li></ul>
+<hr>
+<h2>18. Biblioteca de Ementas</h2>
+<p>Acesse via <b>Ementas</b> no menu → <code>/ementas</code>.</p>
+<p>Ementas salvas são usadas como <b>referência direta para a IA</b> — a IA incorpora o entendimento jurisprudencial na geração da petição.</p>
+<h3>Adicionar e usar</h3>
+<ol><li>Cole o texto da ementa, informe tribunal e relator → <b>Salvar</b></li><li>Na tela principal → <b>Biblioteca</b> → selecione a ementa</li><li>A IA inclui a ementa automaticamente no contexto de geração</li></ol>
+<hr>
+<h2>19. Histórico de Gerações de IA</h2>
+<p>Acesse via <b>Histórico</b> no menu → <code>/historico</code>.</p>
+<p>Todas as gerações são salvas com: data/hora, modelo, ação, texto de entrada e resultado.</p>
+<p>Para recuperar uma geração: selecione → <b>Restaurar</b> → carrega no editor.</p>
+<hr>
+<h2>20. Busca de Jurisprudência</h2>
+<p>Acesse via <b>Jurisprudência</b> no menu → <code>/jurisprudencia</code>.</p>
+<h3>Configurar DataJud</h3>
+<p>Solicite chave gratuita em: https://datajud-wiki.cnj.jus.br → configure em <b>Configurações → DataJud CNJ API Key</b>.</p>
+<hr>
+<h2>21. Assistente de Código Web</h2>
+<p>Acesse via <b>Livre</b> no menu → <code>/codigo</code>.</p>
+<p>Cria páginas HTML/CSS/JS com preview em tempo real. Útil para calculadoras jurídicas, contratos em HTML, protótipos de interfaces.</p>
+<hr>
+<h2>22. Configurações — Chaves de API</h2>
+<p>Acesse via <b>Configurações</b> no menu → <code>/configuracoes</code>.</p>
+<h3>Detecção automática de provedor por prefixo</h3>
+<div class="tab"><table><thead><tr><th>Provedor</th><th>Prefixo da chave</th><th>Modelo padrão</th></tr></thead><tbody><tr><td>Google Gemini</td><td><code>AIza...</code></td><td>gemini-2.0-flash</td></tr><tr><td>OpenAI</td><td><code>sk-...</code></td><td>gpt-4o</td></tr><tr><td>Groq</td><td><code>gsk_...</code></td><td>llama-3.3-70b</td></tr><tr><td>Perplexity</td><td><code>pplx-...</code></td><td>llama-3.1-sonar</td></tr><tr><td>OpenRouter</td><td><code>sk-or-...</code></td><td>auto</td></tr><tr><td>Custom</td><td>qualquer</td><td>configurável</td></tr></tbody></table></div>
+<hr>
+<h2>23. Dark Mode Azul-Marinho (Navy) — Alto Contraste</h2>
+<p>Ative pelo ícone 🌙 no canto superior direito.</p>
+<h3>Paleta v1.6.0 (WCAG AA)</h3>
+<div class="tab"><table><thead><tr><th>Variável CSS</th><th>Valor</th><th>Uso</th></tr></thead><tbody><tr><td><code>--background</code></td><td><code>222 47% 6%</code></td><td>Fundo (navy profundo)</td></tr><tr><td><code>--foreground</code></td><td><code>210 40% 97%</code></td><td>Texto principal (quase branco)</td></tr><tr><td><code>--primary</code></td><td><code>217 91% 60%</code></td><td>Botões, links, destaques</td></tr><tr><td><code>--muted-foreground</code></td><td><code>215 25% 75%</code></td><td>Texto secundário legível</td></tr><tr><td><code>--card</code></td><td><code>222 47% 9%</code></td><td>Cards e painéis</td></tr><tr><td><code>--border</code></td><td><code>217 30% 22%</code></td><td>Bordas</td></tr></tbody></table></div>
+<p>Razão de contraste mínima: <b>4.5:1</b> (padrão WCAG AA para texto normal).</p>
+<hr>
+<h2>24. PWA — Instalação no Celular/Desktop</h2>
+<p><b>Android (Chrome):</b> Menu ⋮ → Adicionar à tela inicial</p>
+<p><b>iOS (Safari):</b> Compartilhar → Adicionar à Tela de Início</p>
+<p><b>Desktop (Chrome/Edge):</b> Ícone 📱 na barra de endereços → Instalar</p>
+<p>O app instalado funciona offline para edição e sincroniza ao reconectar.</p>
+<hr>
+<h2>25. Google Drive — Envio de Documentos</h2>
+<p>Configure em <b>Configurações → Google Drive</b> com credenciais OAuth do Google Cloud Console. Um clique em <b>📤 Enviar ao Drive</b> salva o documento na sua pasta.</p>
+<hr>
+<h2>26. Integrações com Sistemas Judiciais</h2>
+<p>Configure em <b>Configurações → Sistemas Judiciais</b>.</p>
+<div class="tab"><table><thead><tr><th>Sistema</th><th>Tribunal</th><th>Funcionalidade</th></tr></thead><tbody><tr><td>e-SAJ</td><td>TJ-SP e outros</td><td>Consulta processual</td></tr><tr><td>PROJUDI</td><td>Vários TJs</td><td>Consulta + peticionamento</td></tr><tr><td>SEEU</td><td>Execução Penal</td><td>Consulta de penas</td></tr><tr><td>eProc</td><td>TRFs</td><td>Consulta + peticionamento</td></tr><tr><td>PJud</td><td>Militar</td><td>Consulta processual</td></tr><tr><td>PJe</td><td>Nacional</td><td>OAuth + peticionamento ← v1.6.0</td></tr></tbody></table></div>
+<hr>
+<h2>27. Referência Completa da API</h2>
+<p>Base URL: <code>http://localhost:8080/api</code></p>
+<h3>Saúde e status</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="12">📋 Copiar</button><button data-rodar="12" class="so-app">▶ Terminal</button></div><pre><code>GET  /api/health
+GET  /api/status</code></pre></div>
+<h3>Inteligência Artificial</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="13">📋 Copiar</button><button data-rodar="13" class="so-app">▶ Terminal</button></div><pre><code>POST /api/ai/stream          — Gera documento (SSE streaming)
+POST /api/ai/refine          — Refina via chat
+POST /api/ai/models          — Lista modelos disponíveis</code></pre></div>
+<h3>Colaborativo (v1.6.0)</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="14">📋 Copiar</button><button data-rodar="14" class="so-app">▶ Terminal</button></div><pre><code>GET    /api/collab/rooms
+POST   /api/collab/rooms
+GET    /api/collab/rooms/:id
+POST   /api/collab/rooms/:id/join
+POST   /api/collab/rooms/:id/update
+GET    /api/collab/rooms/:id/events   (SSE)
+GET    /api/collab/rooms/:id/history
+DELETE /api/collab/rooms/:id/leave</code></pre></div>
+<h3>Prazos + Push</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="15">📋 Copiar</button><button data-rodar="15" class="so-app">▶ Terminal</button></div><pre><code>GET/POST        /api/prazos
+PUT/DELETE      /api/prazos/:id
+PUT             /api/prazos/:id/status
+POST            /api/prazos/fcm/token
+POST            /api/prazos/fcm/test
+GET             /api/prazos/alertas</code></pre></div>
+<h3>Assinatura Digital</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="16">📋 Copiar</button><button data-rodar="16" class="so-app">▶ Terminal</button></div><pre><code>POST   /api/assinatura/hash
+POST   /api/assinatura/assinar
+GET    /api/assinatura
+GET    /api/assinatura/:id/status
+DELETE /api/assinatura/:id</code></pre></div>
+<h3>PJe</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="17">📋 Copiar</button><button data-rodar="17" class="so-app">▶ Terminal</button></div><pre><code>GET/POST /api/pje/config
+POST     /api/pje/auth
+GET      /api/pje/processos/:numero
+POST     /api/pje/processos/:numero/peticionar</code></pre></div>
+<h3>Conteúdo e ementas</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="18">📋 Copiar</button><button data-rodar="18" class="so-app">▶ Terminal</button></div><pre><code>GET/POST/PATCH/DELETE  /api/ementas
+GET/POST/PATCH/DELETE  /api/prompt-templates
+GET/POST/PATCH/DELETE  /api/doc-templates
+POST                   /api/doc-templates/upload-docx
+GET/DELETE             /api/ai-history</code></pre></div>
+<h3>Upload e exportação</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="19">📋 Copiar</button><button data-rodar="19" class="so-app">▶ Terminal</button></div><pre><code>POST /api/upload
+POST /api/export/docx
+POST /api/extra/drive-upload</code></pre></div>
+<h3>Jurisprudência</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="20">📋 Copiar</button><button data-rodar="20" class="so-app">▶ Terminal</button></div><pre><code>POST /api/jurisprudencia/buscar    — Todos os tribunais
+POST /api/jurisprudencia/datajud
+POST /api/jurisprudencia/stf
+POST /api/jurisprudencia/stj
+POST /api/jurisprudencia/tst</code></pre></div>
+<h3>Configurações</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="21">📋 Copiar</button><button data-rodar="21" class="so-app">▶ Terminal</button></div><pre><code>GET/POST /api/settings/:key
+GET      /api/config
+POST     /api/config/template</code></pre></div>
+<hr>
+<h2>28. Proteção por Senha</h2>
+<p>Por padrão sem autenticação. Para ativar: <b>Configurações → Segurança</b> → defina uma senha. Sessões expiram em 24h.</p>
+<hr>
+<h2>29. Guia EAS — Build APK via Expo Cloud</h2>
+<blockquote><b>Use o ZIP:</b> <code>sk-juridico-v1.7.0-eas.zip</code></blockquote>
+<h3>O que é EAS?</h3>
+<p><b>Expo Application Services</b> compila seu APK na nuvem da Expo. Você não precisa instalar Android Studio, SDK Android ou Java.</p>
+<h3>Pré-requisitos</h3>
+<ul><li>Conta gratuita em https://expo.dev</li><li>Node.js 20+</li><li><code>npm install -g @expo/eas-cli</code></li></ul>
+<h3>Conteúdo do ZIP EAS</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="22">📋 Copiar</button><button data-rodar="22" class="so-app">▶ Terminal</button></div><pre><code>sk-juridico-v1.7.0-eas/
+├── mobile-eas/
+│   ├── App.tsx              ← WebView apontando ao seu servidor
+│   ├── app.json             ← Nome, versão, ícones, package name
+│   ├── eas.json             ← Perfis de build (preview/production)
+│   ├── package.json         ← Dependências Expo
+│   ├── babel.config.js
+│   └── build.sh             ← Script de build automatizado
+├── artifacts/               ← Código do servidor/frontend
+├── MANUAL.md
+└── MANUAL-EAS.md            ← Guia resumido</code></pre></div>
+<h3>Passo a passo</h3>
+<h4>1. Configurar o package name (obrigatório)</h4>
+<p>Edite <code>mobile-eas/app.json</code>:</p>
+<div class="bloco"><div class="bloco-bar"><span>json</span><button data-copiar="23">📋 Copiar</button></div><pre><code>{
+  &quot;expo&quot;: {
+    &quot;android&quot;: {
+      &quot;package&quot;: &quot;br.com.seuescritorio.skjuridico&quot;
+    }
+  }
+}</code></pre></div>
+<blockquote>Use algo único (ex: <code>br.com.silvaadvocacia.juridico</code>). Necessário para a Play Store.</blockquote>
+<h4>2. Configurar a URL do servidor</h4>
+<p>Edite <code>mobile-eas/App.tsx</code>:</p>
+<div class="bloco"><div class="bloco-bar"><span>typescript</span><button data-copiar="24">📋 Copiar</button></div><pre><code>// Na mesma rede Wi-Fi:
+const SERVER_URL = &quot;http://192.168.1.100:3000&quot;;
+// Na internet:
+const SERVER_URL = &quot;https://sk-juridico.seu-dominio.com.br&quot;;</code></pre></div>
+<h4>3. Fazer login e build</h4>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="25">📋 Copiar</button><button data-rodar="25" class="so-app">▶ Terminal</button></div><pre><code>cd mobile-eas
+npm install
+eas login           # faça login com sua conta Expo
+bash build.sh       # build APK (ou: eas build --platform android --profile preview)</code></pre></div>
+<p>O build demora 10-20 minutos. Você recebe o link para download do APK ao final.</p>
+<h4>4. Instalar no Android</h4>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="26">📋 Copiar</button><button data-rodar="26" class="so-app">▶ Terminal</button></div><pre><code>No celular:
+1. Ative &quot;Instalar de fontes desconhecidas&quot; nas Configurações
+2. Baixe o APK pelo link
+3. Toque no APK baixado para instalar</code></pre></div>
+<h3>Perfis do eas.json</h3>
+<div class="bloco"><div class="bloco-bar"><span>json</span><button data-copiar="27">📋 Copiar</button></div><pre><code>{
+  &quot;build&quot;: {
+    &quot;preview&quot;: { &quot;android&quot;: { &quot;buildType&quot;: &quot;apk&quot; } },
+    &quot;production&quot;: { &quot;android&quot;: { &quot;buildType&quot;: &quot;app-bundle&quot; } }
+  }
+}</code></pre></div>
+<h3>Troubleshooting EAS</h3>
+<div class="tab"><table><thead><tr><th>Problema</th><th>Solução</th></tr></thead><tbody><tr><td><code>eas: command not found</code></td><td><code>npm install -g @expo/eas-cli</code></td></tr><tr><td><code>Not logged in</code></td><td><code>eas login</code></td></tr><tr><td>Build falha (package)</td><td>Mude <code>android.package</code> em <code>app.json</code> para algo único</td></tr><tr><td>APK não instala</td><td>Ative &quot;Fontes desconhecidas&quot; no Android</td></tr><tr><td>Tela em branco</td><td>Verifique a URL do servidor em <code>App.tsx</code></td></tr></tbody></table></div>
+<hr>
+<h2>30. Guia Capacitor — Build APK Local</h2>
+<blockquote><b>Use o ZIP:</b> <code>sk-juridico-v1.6.0-capacitor.zip</code></blockquote>
+<h3>O que é Capacitor?</h3>
+<p><b>Capacitor</b> (Ionic) transforma o app web em APK Android nativo usando WebView. Requer Android Studio instalado localmente.</p>
+<h3>Pré-requisitos</h3>
+<ul><li><a href="https://developer.android.com/studio" target="_blank" rel="noopener">Android Studio</a> + Java JDK 17+</li><li>Node.js 20+ e pnpm 9+</li><li><code>npm install -g @capacitor/cli</code></li></ul>
+<h3>Conteúdo do ZIP Capacitor</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="28">📋 Copiar</button><button data-rodar="28" class="so-app">▶ Terminal</button></div><pre><code>sk-juridico-v1.6.0-capacitor/
+├── capacitor.config.ts       ← Configuração do Capacitor (pré-configurado)
+├── package-capacitor.json    ← Dependências Capacitor
+├── scripts/
+│   └── build-apk.sh          ← Script de build automatizado
+├── artifacts/                ← Código do servidor/frontend
+├── MANUAL.md
+└── MANUAL-CAPACITOR.md       ← Guia resumido</code></pre></div>
+<h3>Passo a passo</h3>
+<h4>1. Configurar o appId (obrigatório)</h4>
+<p>Edite <code>capacitor.config.ts</code>:</p>
+<div class="bloco"><div class="bloco-bar"><span>typescript</span><button data-copiar="29">📋 Copiar</button></div><pre><code>const config: CapacitorConfig = {
+  appId: &quot;br.com.seuescritorio.skjuridico&quot;,  // ← mude aqui
+  appName: &quot;SK Jurídico&quot;,
+  webDir: &quot;artifacts/assistente-juridico/dist&quot;,
+};</code></pre></div>
+<h4>2. Instalar dependências Capacitor</h4>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="30">📋 Copiar</button><button data-rodar="30" class="so-app">▶ Terminal</button></div><pre><code># Copie package-capacitor.json para package.json (na raiz) OU instale manualmente:
+npm install @capacitor/android @capacitor/core @capacitor/cli</code></pre></div>
+<h4>3. Build e sincronização</h4>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="31">📋 Copiar</button><button data-rodar="31" class="so-app">▶ Terminal</button></div><pre><code># Script automatizado:
+bash scripts/build-apk.sh
+
+# Ou manualmente:
+pnpm install
+pnpm --filter @workspace/assistente-juridico run build
+npx cap sync android
+npx cap open android</code></pre></div>
+<h4>4. Gerar o APK no Android Studio</h4>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="32">📋 Copiar</button><button data-rodar="32" class="so-app">▶ Terminal</button></div><pre><code>Android Studio → Build → Build Bundle(s)/APK(s) → Build APK(s)
+APK: android/app/build/outputs/apk/debug/app-debug.apk</code></pre></div>
+<h4>5. Opções de conexão com o servidor</h4>
+<p><b>Opção A — servidor externo (produção):</b></p>
+<div class="bloco"><div class="bloco-bar"><span>typescript</span><button data-copiar="33">📋 Copiar</button></div><pre><code>server: { url: &quot;https://sk-juridico.seu-dominio.com.br&quot; }</code></pre></div>
+<p><b>Opção B — servidor local na mesma rede:</b></p>
+<div class="bloco"><div class="bloco-bar"><span>typescript</span><button data-copiar="34">📋 Copiar</button></div><pre><code>server: { url: &quot;http://192.168.1.100:3000&quot;, cleartext: true }</code></pre></div>
+<p><b>Opção C — sem servidor (frontend embutido):</b></p>
+<div class="bloco"><div class="bloco-bar"><span>typescript</span><button data-copiar="35">📋 Copiar</button></div><pre><code>// Deixe `server` sem a propriedade `url`
+// O Capacitor serve os arquivos dist/ localmente</code></pre></div>
+<h3>Troubleshooting Capacitor</h3>
+<div class="tab"><table><thead><tr><th>Problema</th><th>Solução</th></tr></thead><tbody><tr><td><code>cap: command not found</code></td><td><code>npm install -g @capacitor/cli</code></td></tr><tr><td>Gradle sync falha</td><td>Verifique Java JDK 17+ (<code>java -version</code>)</td></tr><tr><td>App em branco</td><td>Execute <code>npx cap sync</code> antes de abrir Android Studio</td></tr><tr><td>Não conecta servidor</td><td>Use IP da máquina (não <code>localhost</code>)</td></tr><tr><td>Erro CORS</td><td>Adicione <code>allowMixedContent: true</code> no <code>capacitor.config.ts</code></td></tr></tbody></table></div>
+<hr>
+<h2>31. Guia Desktop — Executável Electron</h2>
+<blockquote><b>Use o ZIP:</b> <code>sk-juridico-v1.7.0-electron.zip</code></blockquote>
+<h3>O que é Electron?</h3>
+<p><b>Electron</b> empacota o app web como executável nativo: <code>.exe</code> (Windows), <code>.dmg</code> (macOS), <code>.AppImage</code> (Linux). O usuário instala e usa como qualquer programa, sem precisar de navegador.</p>
+<h3>Pré-requisitos</h3>
+<ul><li>Node.js 20+ e pnpm 9+</li><li><b>macOS:</b> <code>xcode-select --install</code></li><li><b>Linux:</b> <code>sudo apt install libnss3 libatk-bridge2.0-0 libgtk-3-0</code></li></ul>
+<h3>Conteúdo do ZIP Desktop</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="36">📋 Copiar</button><button data-rodar="36" class="so-app">▶ Terminal</button></div><pre><code>sk-juridico-v1.7.0-electron/
+├── artifacts/
+│   ├── api-server/          ← Backend (compilado para dist/server.cjs)
+│   ├── assistente-juridico/ ← Frontend (compilado para dist/)
+│   └── desktop/
+│       ├── main.js          ← Processo principal Electron (pré-configurado)
+│       ├── preload.js       ← Bridge main↔renderer
+│       └── package.json     ← electron-builder configurado
+├── scripts/
+│   └── build-desktop.sh    ← Script de build automatizado
+├── MANUAL.md
+└── MANUAL-DESKTOP.md       ← Guia resumido</code></pre></div>
+<h3>Como funciona internamente</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="37">📋 Copiar</button><button data-rodar="37" class="so-app">▶ Terminal</button></div><pre><code>Electron (main.js)
+    │
+    ├── Inicia servidor Express (porta 8080)
+    │   └── LOCAL_MODE=1 — sem PostgreSQL necessário
+    │   └── Dados em: ~/Documents/SKJuridico/dados.json
+    │
+    └── Abre BrowserWindow → http://localhost:3000
+        └── Frontend servido pelo Vite (dev) ou dist/ (prod)</code></pre></div>
+<h3>Passo a passo</h3>
+<h4>1. Teste em desenvolvimento</h4>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="38">📋 Copiar</button><button data-rodar="38" class="so-app">▶ Terminal</button></div><pre><code>cd sk-juridico-v1.6.0-desktop
+pnpm install
+
+# Terminal 1:
+pnpm --filter @workspace/api-server run dev
+
+# Terminal 2:
+pnpm --filter @workspace/assistente-juridico run dev
+
+# Terminal 3:
+cd artifacts/desktop
+npm install
+npm run electron</code></pre></div>
+<h4>2. Build do executável</h4>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="39">📋 Copiar</button><button data-rodar="39" class="so-app">▶ Terminal</button></div><pre><code># Script automatizado (compila tudo e gera o executável):
+bash scripts/build-desktop.sh</code></pre></div>
+<h4>3. Localizar o executável</h4>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="40">📋 Copiar</button><button data-rodar="40" class="so-app">▶ Terminal</button></div><pre><code>artifacts/desktop/dist-electron/
+├── SK Jurídico Setup 1.7.0.exe     ← Windows (instalador NSIS)
+├── SK Jurídico-1.7.0.dmg            ← macOS (imagem de disco)
+└── SK Jurídico-1.7.0.AppImage       ← Linux (portátil, sem instalação)</code></pre></div>
+<h4>4. Personalizar appId</h4>
+<p>Em <code>artifacts/desktop/package.json</code>:</p>
+<div class="bloco"><div class="bloco-bar"><span>json</span><button data-copiar="41">📋 Copiar</button></div><pre><code>{
+  &quot;build&quot;: {
+    &quot;appId&quot;: &quot;br.com.seuescritorio.skjuridico&quot;,
+    &quot;productName&quot;: &quot;SK Jurídico&quot;
+  }
+}</code></pre></div>
+<h3>Dados locais salvos em</h3>
+<div class="tab"><table><thead><tr><th>SO</th><th>Caminho</th></tr></thead><tbody><tr><td>Windows</td><td><code>C:\Users\&lt;usuario&gt;\Documents\SKJuridico\dados.json</code></td></tr><tr><td>macOS</td><td><code>~/Documents/SKJuridico/dados.json</code></td></tr><tr><td>Linux</td><td><code>~/Documents/SKJuridico/dados.json</code></td></tr></tbody></table></div>
+<h3>Troubleshooting Desktop</h3>
+<div class="tab"><table><thead><tr><th>Problema</th><th>Solução</th></tr></thead><tbody><tr><td>Janela em branco</td><td>O servidor Express não iniciou — verifique <code>build/server.cjs</code></td></tr><tr><td><code>electron: command not found</code></td><td><code>cd artifacts/desktop &amp;&amp; npm install</code></td></tr><tr><td>Build falha (Windows)</td><td>Execute PowerShell como administrador</td></tr><tr><td>Dados não salvos</td><td>Verifique permissão em <code>~/Documents/SKJuridico/</code></td></tr><tr><td>Erro EADDRINUSE porta 8080</td><td>Mude <code>PORT</code> em <code>main.js</code> para outra porta</td></tr></tbody></table></div>
+<hr>
+<h2>32. GitHub Actions — CI/CD Automático</h2>
+<h3>Build automático de APK (<code>.github/workflows/build-android.yml</code>)</h3>
+<p>Dispara em push para <code>main</code>. Configure o secret:</p>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="42">📋 Copiar</button><button data-rodar="42" class="so-app">▶ Terminal</button></div><pre><code>GitHub → Settings → Secrets → Actions:
+EXPO_TOKEN = token gerado com: eas whoami --auth-token</code></pre></div>
+<h3>Build automático Desktop (<code>.github/workflows/build-desktop.yml</code>)</h3>
+<p>Gera executáveis para Windows, macOS e Linux em paralelo. Os arquivos ficam disponíveis em <b>Releases</b> do repositório.</p>
+<hr>
+<h2>33. Troubleshooting</h2>
+<h3>Servidor não inicia</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="43">📋 Copiar</button><button data-rodar="43" class="so-app">▶ Terminal</button></div><pre><code># Verificar porta em uso
+lsof -i :8080
+# Iniciar com log detalhado
+LOG_LEVEL=debug pnpm --filter @workspace/api-server run dev</code></pre></div>
+<h3>Banco de dados não conecta</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="44">📋 Copiar</button><button data-rodar="44" class="so-app">▶ Terminal</button></div><pre><code>psql &quot;$DATABASE_URL&quot; -c &quot;SELECT version();&quot;
+# Alternativa sem banco:
+LOCAL_MODE=1 pnpm --filter @workspace/api-server run dev</code></pre></div>
+<h3>IA não responde</h3>
+<ol><li>Verifique a chave em <b>Configurações</b></li><li>Confirme o saldo na conta do provedor</li><li>Teste com Groq (gratuito com limites)</li></ol>
+<h3>TipTap não formata corretamente</h3>
+<ol><li>Limpe o cache (Ctrl+Shift+R)</li><li>Verifique <code>preserveWhitespace: &quot;full&quot;</code> no <code>setContent</code></li></ol>
+<h3>Push notifications não funcionam</h3>
+<ul><li>Site deve ser acessado via <b>HTTPS</b> (obrigatório para Push API)</li><li>Verifique credenciais FCM em <b>Configurações → Firebase</b></li><li>Confirme Service Worker registrado: DevTools → Application → Service Workers</li></ul>
+<h3>Modo colaborativo não sincroniza</h3>
+<ol><li>Confirme que o servidor está acessível por todos na mesma rede/internet</li><li>Verifique o ID da sala (case-sensitive)</li><li>Recarregue a página — SSE reconecta automaticamente</li></ol>
+<h3>APK instala mas não conecta ao servidor</h3>
+<ul><li>Use o <b>IP da máquina</b> na rede (ex: <code>192.168.1.100</code>), não <code>localhost</code></li><li>Para Capacitor: <code>allowMixedContent: true</code> + <code>cleartext: true</code> no Android</li><li>Para EAS: configure a URL correta em <code>App.tsx</code></li></ul>
+<hr>
+<h2>34. Roadmap Futuro (v1.8.0+)</h2>
+<div class="tab"><table><thead><tr><th>Funcionalidade</th><th>Previsão</th></tr></thead><tbody><tr><td>Integração Thomson Reuters / LexisNexis</td><td>v1.8.0</td></tr><tr><td>Modelo de IA fine-tuned para direito brasileiro</td><td>v2.0</td></tr><tr><td>Reconhecimento de voz em audiências</td><td>v2.0</td></tr><tr><td>Integração com sistemas de gestão (ERP jurídico)</td><td>v2.0</td></tr><tr><td>Geração automática de contratos com cláusulas modulares</td><td>v2.0</td></tr></tbody></table></div>
+<hr>
+<h2>35. Novidades v1.7.0</h2>
+<h3>35.1 Dark Mode Azul-Marinho (Navy)</h3>
+<p>Tema escuro completamente reformulado — saiu o verde-oliva, entrou o azul-marinho profissional:</p>
+<ul><li><code>--background: 222 32% 9%</code> — fundo azul-marinho escuro</li><li><code>--primary: 213 94% 55%</code> — azul elétrico (botões, destaques)</li><li><code>--foreground: 210 40% 94%</code> — texto branco-azulado (contraste WCAG AA ≥ 7:1)</li><li>Toolbar do TipTap: cores explícitas no dark mode (sem texto invisível)</li><li>SplashScreen Capacitor: <code>#0d1526</code> com spinner azul <code>#3b82f6</code></li><li>Manifest PWA: <code>theme_color: #1e40af</code>, <code>background_color: #0d1526</code></li></ul>
+<h3>35.2 Salvamento de Chaves de API (Corrigido)</h3>
+<ul><li><code>handleSave</code> agora sempre envia <b>todas</b> as chaves configuradas, não apenas as modificadas</li><li>Rota <code>POST /api/settings/env-set</code> agora persiste as chaves no banco de dados (<code>storage.setSetting()</code>) além do arquivo local — as chaves sobrevivem a reinicializações do servidor</li><li>Toast mostra contagem de chaves salvas com mensagem descritiva</li></ul>
+<h3>35.3 Labels &quot;Arquivo&quot; e &quot;Áudio&quot; Sempre Visíveis</h3>
+<p>Removida a classe <code>hidden sm:inline</code> que escondia os textos nos botões de importação em telas menores. Agora os labels são sempre visíveis em qualquer tamanho de tela.</p>
+<h3>35.4 Remoção de Dependência Replit (Correção Crítica)</h3>
+<ul><li>Removido fallback <code>AI_INTEGRATIONS_GEMINI_API_KEY</code> de <code>ai.ts</code> e <code>jurisprudencia.ts</code></li><li>O sistema <b>nunca</b> usa variáveis <code>AI_INTEGRATIONS_*</code> — apenas chaves do próprio usuário</li><li>Garante que as versões Capacitor, Electron e EAS funcionem 100% sem Replit</li></ul>
+<h3>35.5 Service Worker v1.7.0</h3>
+<ul><li>Cache atualizado para <code>sk-juridico-v1.7.0</code></li><li>Versões antigas do cache são limpas automaticamente na ativação</li><li>Offline funciona para rotas estáticas e APIs cacheáveis</li></ul>
+<h3>35.6 Pacotes de Distribuição Atualizados</h3>
+<p>Três ZIPs limpos gerados (sem node_modules, sem Replit):</p>
+<ul><li><code>sk-juridico-v1.7.0-capacitor.zip</code> — para build APK Android/iOS</li><li><code>sk-juridico-v1.7.0-electron.zip</code> — para build Desktop (exe/dmg/AppImage)</li><li><code>sk-juridico-v1.7.0-eas.zip</code> — para build via Expo Cloud (sem Android Studio)</li></ul>
+<hr>
+<h2>36. Guia Completo — Versão Independente (Sem Replit)</h2>
+<blockquote>Este guia ensina a criar e rodar o SK Jurídico em qualquer ambiente — VPS, servidor próprio, computador do escritório, nuvem AWS/GCP/Azure — sem dependência da Replit ou de qualquer serviço externo.</blockquote>
+<h3>36.1 Arquitetura da Versão Independente</h3>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="45">📋 Copiar</button><button data-rodar="45" class="so-app">▶ Terminal</button></div><pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                     SK Jurídico IA v1.7.0                       │
+│                     (100% independente)                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌──────────────────┐    ┌──────────────────┐                   │
+│  │  Frontend React  │    │   API Express 5  │                   │
+│  │  Vite + TipTap   │◄──►│   Node.js 20+   │                   │
+│  │  Porta 3000      │    │   Porta 8080     │                   │
+│  └──────────────────┘    └────────┬─────────┘                   │
+│                                   │                              │
+│               ┌───────────────────┼──────────────────┐          │
+│               ▼                   ▼                  ▼          │
+│         PostgreSQL          Arquivo JSON         Memória        │
+│         (produção)         (LOCAL_MODE=1)      (temporário)     │
+│                                                                  │
+│  IA: Gemini / OpenAI / Groq / Perplexity / Custom               │
+│      (chaves do usuário — sem serviços externos)                 │
+└─────────────────────────────────────────────────────────────────┘</code></pre></div>
+<h3>36.2 Pré-requisitos do Servidor</h3>
+<div class="tab"><table><thead><tr><th>Componente</th><th>Versão mínima</th><th>Instalação</th></tr></thead><tbody><tr><td>Node.js</td><td>20 LTS</td><td>https://nodejs.org</td></tr><tr><td>pnpm</td><td>9+</td><td><code>npm install -g pnpm</code></td></tr><tr><td>PostgreSQL</td><td>14+</td><td>https://postgresql.org</td></tr><tr><td>Git</td><td>qualquer</td><td>https://git-scm.com</td></tr></tbody></table></div>
+<p><b>PostgreSQL é opcional.</b> Com <code>LOCAL_MODE=1</code> o sistema usa arquivo JSON local.</p>
+<h3>36.3 Instalação Completa do Zero</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="46">📋 Copiar</button><button data-rodar="46" class="so-app">▶ Terminal</button></div><pre><code># 1. Clone o projeto
+git clone https://github.com/seu-usuario/sk-juridico.git
+cd sk-juridico
+
+# 2. Configure as variáveis de ambiente
+cp .env.example .env
+nano .env   # edite DATABASE_URL e SESSION_SECRET
+
+# 3. Instale dependências
+pnpm install
+
+# 4. Aplique as migrações do banco
+pnpm --filter @workspace/db run push
+
+# 5. Inicie o sistema
+bash start-local.sh</code></pre></div>
+<p>Acesse: http://localhost:3000</p>
+<h3>36.4 Configuração do Banco de Dados</h3>
+<p><b>Opção A — PostgreSQL local:</b></p>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="47">📋 Copiar</button><button data-rodar="47" class="so-app">▶ Terminal</button></div><pre><code># Ubuntu/Debian:
+sudo apt install postgresql
+sudo -u postgres psql -c &quot;CREATE USER sk_user WITH PASSWORD &#39;sk_pass&#39;;&quot;
+sudo -u postgres psql -c &quot;CREATE DATABASE sk_juridico OWNER sk_user;&quot;
+
+# No .env:
+DATABASE_URL=postgresql://sk_user:sk_pass@localhost:5432/sk_juridico</code></pre></div>
+<p><b>Opção B — Neon (nuvem gratuita, sem instalação):</b></p>
+<div class="bloco"><div class="bloco-bar"><span>código</span><button data-copiar="48">📋 Copiar</button><button data-rodar="48" class="so-app">▶ Terminal</button></div><pre><code>1. Acesse https://neon.tech e crie uma conta gratuita
+2. Crie um projeto e copie a connection string
+3. No .env: DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/dbname?sslmode=require</code></pre></div>
+<p><b>Opção C — Sem banco (modo local simples):</b></p>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="49">📋 Copiar</button><button data-rodar="49" class="so-app">▶ Terminal</button></div><pre><code># No .env:
+LOCAL_MODE=1
+# Dados salvos em: ./dados/sk_juridico_dados.json</code></pre></div>
+<h3>36.5 Funcionamento SEM Inteligência Artificial</h3>
+<p>O SK Jurídico funciona sem nenhuma chave de IA configurada. As funcionalidades disponíveis são:</p>
+<div class="tab"><table><thead><tr><th>Funcionalidade</th><th>Sem IA</th><th>Com IA</th></tr></thead><tbody><tr><td>Editor TipTap (ABNT)</td><td>✅</td><td>✅</td></tr><tr><td>Importação PDF/DOCX/TXT</td><td>✅</td><td>✅</td></tr><tr><td>Importação imagens (OCR local Tesseract)</td><td>✅</td><td>✅</td></tr><tr><td>Exportação DOCX com template</td><td>✅</td><td>✅</td></tr><tr><td>Biblioteca de ementas</td><td>✅</td><td>✅</td></tr><tr><td>Templates (21 modelos pré-prontos)</td><td>✅</td><td>✅</td></tr><tr><td>Busca DataJud CNJ</td><td>✅</td><td>✅</td></tr><tr><td>Histórico de documentos</td><td>✅</td><td>✅</td></tr><tr><td>Modo colaborativo (SSE)</td><td>✅</td><td>✅</td></tr><tr><td>Filtrador de processos</td><td>✅</td><td>✅</td></tr><tr><td>Calculadora previdenciária</td><td>✅</td><td>✅</td></tr><tr><td>Tramitação Inteligente</td><td>✅</td><td>✅</td></tr><tr><td>Geração automática de petições</td><td>❌</td><td>✅</td></tr><tr><td>Revisão e refinamento por IA</td><td>❌</td><td>✅</td></tr><tr><td>Transcrição de áudio/vídeo</td><td>❌</td><td>✅</td></tr><tr><td>Análise jurisprudencial por IA</td><td>❌</td><td>✅</td></tr><tr><td>OCR avançado (Google Vision)</td><td>❌</td><td>✅</td></tr></tbody></table></div>
+<p><b>Para ativar IA:</b> acesse Configurações → Chaves IA e configure pelo menos uma chave (Gemini é gratuito).</p>
+<h3>36.6 Importação e Exportação de Arquivos</h3>
+<p>O sistema suporta todos os tipos comuns de arquivo:</p>
+<div class="tab"><table><thead><tr><th>Tipo</th><th>Extensões</th><th>Método</th></tr></thead><tbody><tr><td>Documentos Word</td><td>.docx, .doc</td><td>mammoth.js (extração completa)</td></tr><tr><td>PDF</td><td>.pdf</td><td>pdfjs-dist (texto extraído)</td></tr><tr><td>Texto puro</td><td>.txt, .md</td><td>leitura direta</td></tr><tr><td>Imagens</td><td>.jpg, .png, .webp, .gif, .bmp</td><td>Tesseract.js (OCR local)</td></tr><tr><td>Áudio</td><td>.mp3, .wav, .ogg, .m4a, .webm</td><td>OpenAI/Groq Whisper (requer chave)</td></tr><tr><td>Vídeo</td><td>.mp4, .avi, .mov, .mkv</td><td>extração de áudio + Whisper</td></tr></tbody></table></div>
+<p><b>Limite de upload:</b> 150 MB por arquivo.</p>
+<p><b>Exportação:</b></p>
+<ul><li>DOCX com template personalizado (margens ABNT, Times New Roman 12pt)</li><li>Copiar HTML formatado para a área de transferência</li><li>Imprimir diretamente do editor</li></ul>
+<h3>36.7 Produção com PM2 (processo sempre ativo)</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="50">📋 Copiar</button><button data-rodar="50" class="so-app">▶ Terminal</button></div><pre><code># Instala PM2
+npm install -g pm2
+
+# Compila a API
+BASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build
+# Compila o frontend
+BASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build
+
+# Inicia com PM2
+pm2 start artifacts/api-server/dist/index.mjs \
+  --name sk-juridico-api \
+  --env production \
+  -- --env PORT=8080,BASE_PATH=/api
+
+# Serve o frontend compilado (ex: nginx ou serve)
+pm2 serve artifacts/assistente-juridico/dist 3000 --name sk-juridico-web --spa
+
+# Salva e configura inicialização automática
+pm2 save
+pm2 startup</code></pre></div>
+<h3>36.8 Produção com Docker</h3>
+<div class="bloco"><div class="bloco-bar"><span>dockerfile</span><button data-copiar="51">📋 Copiar</button></div><pre><code># Dockerfile
+FROM node:20-alpine
+RUN npm install -g pnpm
+WORKDIR /app
+COPY . .
+RUN pnpm install --frozen-lockfile
+RUN BASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build
+
+EXPOSE 8080
+ENV PORT=8080 BASE_PATH=/api NODE_ENV=production
+CMD [&quot;node&quot;, &quot;artifacts/api-server/dist/index.mjs&quot;]</code></pre></div>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="52">📋 Copiar</button><button data-rodar="52" class="so-app">▶ Terminal</button></div><pre><code># Build e inicialização
+docker build -t sk-juridico .
+docker run -d \
+  -p 8080:8080 \
+  -e DATABASE_URL=&quot;postgresql://...&quot; \
+  -e SESSION_SECRET=&quot;sua-chave-secreta&quot; \
+  --name sk-juridico \
+  sk-juridico</code></pre></div>
+<h3>36.9 Versão Mobile Independente (Capacitor + servidor próprio)</h3>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="53">📋 Copiar</button><button data-rodar="53" class="so-app">▶ Terminal</button></div><pre><code># Passo 1: Suba o servidor (VPS ou rede local)
+bash start-local.sh
+
+# Passo 2: Configure a URL no capacitor.config.ts
+export SERVER_URL=https://sk-juridico.seu-dominio.com.br
+# ou em rede local: export SERVER_URL=http://192.168.1.100:8080
+
+# Passo 3: Compile o frontend para assets estáticos
+BASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build
+
+# Passo 4: Sincronize com o Android Studio
+npm install -g @capacitor/cli
+npx cap add android   # só na primeira vez
+npx cap sync android
+
+# Passo 5: Gere o APK
+npx cap open android
+# Android Studio → Build → Generate Signed APK</code></pre></div>
+<p><b>O APK resultante:</b></p>
+<ul><li>Carrega o SK Jurídico do servidor configurado</li><li>Funciona na mesma rede Wi-Fi (escritório) ou via internet</li><li>Sem Google Play, sem conta Replit, sem serviços externos</li><li>Dados ficam no servidor próprio (banco PostgreSQL)</li></ul>
+<h3>36.10 Instrução Completa: Criar Versão Mobile do Zero</h3>
+<p>Execute estes comandos em sequência em qualquer Linux/macOS:</p>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="54">📋 Copiar</button></div><pre><code>#!/usr/bin/env bash
+# ════════════════════════════════════════════════════════════════
+# SK Jurídico IA v1.7.0 — Setup Mobile Completo (independente)
+# Execute: bash setup-mobile-completo.sh
+# Sem Replit. Sem serviços externos. 100% seu.
+# ════════════════════════════════════════════════════════════════
+
+set -e
+
+# 1. Dependências globais
+npm install -g pnpm @capacitor/cli @expo/eas-cli
+
+# 2. Instala dependências do projeto
+pnpm install
+
+# 3. Configura banco (ajuste conforme sua instalação)
+# Para modo sem banco: adicione LOCAL_MODE=1 no .env
+pnpm --filter @workspace/db run push 2&gt;/dev/null || true
+
+# 4. Compila tudo
+BASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build
+BASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build
+
+# 5. Configura Capacitor
+export SERVER_URL=&quot;${SERVER_URL:-http://$(hostname -I | awk &#39;{print $1}&#39;):8080}&quot;
+npx cap add android 2&gt;/dev/null || true
+npx cap sync android
+
+# 6. Inicia o servidor (para testes na rede local)
+PORT=8080 BASE_PATH=/api NODE_ENV=production \
+  node artifacts/api-server/dist/index.mjs &amp;
+
+echo &quot;&quot;
+echo &quot;════════════════════════════════════════════════&quot;
+echo &quot;  Setup concluído!&quot;
+echo &quot;  API:      http://localhost:8080/api&quot;
+echo &quot;  Frontend: http://localhost:3000&quot;
+echo &quot;  APK:      npx cap open android&quot;
+echo &quot;            → Build → Generate Signed APK&quot;
+echo &quot;  SERVER_URL configurado: $SERVER_URL&quot;
+echo &quot;════════════════════════════════════════════════&quot;</code></pre></div>
+<h3>36.11 Chaves de API: Configuração Interna</h3>
+<p>Todas as chaves são configuradas <b>pela interface</b> em Configurações → Chaves IA.<br>São salvas no banco de dados (criptografadas) e nunca expostas no código.</p>
+<p>Para configurar via variáveis de ambiente (alternativa):</p>
+<div class="bloco"><div class="bloco-bar"><span>bash</span><button data-copiar="55">📋 Copiar</button><button data-rodar="55" class="so-app">▶ Terminal</button></div><pre><code># No .env
+GEMINI_API_KEY=AIza...        # Google Gemini (gratuito)
+OPENAI_API_KEY=sk-...         # OpenAI GPT-4
+GROQ_API_KEY=gsk_...          # Groq (gratuito com limites)
+PERPLEXITY_API_KEY=pplx-...   # Perplexity
+CUSTOM_API_KEY=...            # Qualquer provedor compatível com OpenAI
+CUSTOM_API_URL=https://...    # URL base do provedor
+CUSTOM_API_MODEL=...          # Modelo a usar</code></pre></div>
+<p>As variáveis de ambiente têm <b>menor prioridade</b> que as chaves configuradas pela interface.</p>
+<hr>
+<p><i>Manual SK Jurídico IA v1.7.0 · Maio 2026</i><br><i>Desenvolvido para uso 100% local — sem dependências de serviços proprietários externos</i></p><script>var B=["Usuário ──► Frontend React/Vite (porta configurável via PORT)\n                │\n                ▼\n           API Express 5 (porta 8080 ou PORT)\n                │\n         ┌──────┴───────┐\n         ▼              ▼\n   PostgreSQL      FileStorage (JSON)\n   (produção)      (LOCAL_MODE=1 ou ELECTRON_MODE=1)","export SERVER_URL=https://seu-servidor.seu-dominio.com.br\nnpx cap sync android\nnpx cap open android   # Android Studio → Build → Generate Signed APK","sk-juridico/\n├── artifacts/\n│   ├── api-server/                  # Backend Express 5\n│   │   └── src/routes/\n│   │       ├── ai.ts                # Geração IA com streaming SSE\n│   │       ├── colaborativo.ts      # Modo colaborativo SSE+REST ← NOVO v1.6.0\n│   │       ├── prazos.ts            # Calendário + FCM push\n│   │       ├── assinatura.ts        # Assinatura digital ICP-Brasil\n│   │       ├── pje.ts               # Integração PJe OAuth\n│   │       ├── jurisprudencia.ts    # DataJud CNJ + STF/STJ/TST\n│   │       ├── crud.ts              # Ementas, histórico, templates\n│   │       ├── settings.ts          # Chaves de API\n│   │       ├── upload.ts            # Upload PDF/DOCX/OCR/áudio\n│   │       ├── integracoes.ts       # e-SAJ, PROJUDI, SEEU, eProc\n│   │       └── extra.ts             # Exportação DOCX, Drive\n│   ├── assistente-juridico/         # Frontend React + Vite\n│   │   └── src/pages/\n│   │       ├── legal-assistant.tsx  # Página principal\n│   │       ├── colaborativo.tsx     # Modo colaborativo ← NOVO v1.6.0\n│   │       ├── templates-juridicos.tsx # 21 templates por área\n│   │       ├── prazos.tsx           # Calendário de prazos\n│   │       ├── assinatura.tsx       # Assinatura ICP-Brasil\n│   │       ├── pje.tsx              # Portal PJe\n│   │       └── jurisprudencia.tsx   # Busca jurisprudência\n│   └── desktop/                     # Electron (executável nativo)\n│       ├── main.js                  # Processo principal\n│       ├── preload.js               # Bridge segura\n│       └── package.json\n├── lib/db/src/schema/index.ts       # Schema Drizzle ORM\n├── scripts/\n│   ├── build-zips-v160.sh          # Gera 4 ZIPs ← NOVO v1.6.0\n│   ├── build-eas.sh                # Build via EAS Cloud\n│   ├── build-desktop.sh            # Build Electron\n│   └── export-zip.sh               # ZIP genérico\n└── MANUAL.md                        # Este manual","# 1. Extrair / clonar o projeto\nunzip sk-juridico-v1.6.0-fonte.zip\ncd sk-juridico-v1.6.0-fonte\n\n# 2. Instalar dependências\npnpm install\n\n# 3. Configurar variáveis de ambiente\ncat > .env \u003c\u003c EOF\nDATABASE_URL=postgresql://usuario:senha@localhost:5432/sk_juridico\nSESSION_SECRET=troque-por-string-aleatoria-longa\n# Ou para uso sem banco:\n# LOCAL_MODE=1\nEOF\n\n# 4. Aplicar schema no banco\npnpm --filter @workspace/db run push\n\n# 5. Iniciar em desenvolvimento\n# Terminal 1:\npnpm --filter @workspace/api-server run dev\n# Terminal 2:\npnpm --filter @workspace/assistente-juridico run dev\n\n# 6. Acessar\n# http://localhost:3000","# ── Banco de dados ──────────────────────────────────────────────────────────\nDATABASE_URL=postgresql://usuario:senha@localhost:5432/sk_juridico\n\n# Sem banco (dados em arquivo JSON):\nLOCAL_MODE=1\nLOCAL_DATA_PATH=./dados-juridico.json   # opcional\n\n# ── Segurança ─────────────────────────────────────────────────────────────\nSESSION_SECRET=string-aleatoria-longa-aqui\n\n# ── Servidor ──────────────────────────────────────────────────────────────\nPORT=8080\nNODE_ENV=production\n\n# ── Modo Desktop (Electron) ───────────────────────────────────────────────\nELECTRON_MODE=1\nELECTRON_DATA_PATH=/caminho/dados.json\n\n# ── Push Notifications (opcional) ────────────────────────────────────────\nFCM_PROJECT_ID=seu-projeto-firebase\nFCM_SERVER_KEY=sua-chave-fcm\n\n# ── DataJud CNJ (opcional, melhora busca jurisprudência) ─────────────────\nDATAJUD_API_KEY=sua-chave-datajud","TextAlign.configure({\n  defaultAlignment: \"left\",      ← corrigido (era \"justify\")\n  alignments: [\"left\",\"center\",\"right\",\"justify\"],\n})","/* CSS aplicado automaticamente */\n[&_.ProseMirror_h1]:text-left [&_.ProseMirror_h1]:uppercase\n[&_.ProseMirror_h2]:text-left [&_.ProseMirror_h2]:uppercase\n[&_.ProseMirror_h3]:text-left","Advogado A ──► POST /api/collab/rooms/:id/update ──► Servidor\n                                                          │\nAdvogado B ◄── SSE event: doc-updated ◄──────────────────┘","GET    /api/collab/rooms                    — Lista salas ativas\nPOST   /api/collab/rooms                    — Cria sala (body: {name, doc?})\nGET    /api/collab/rooms/:id                — Estado da sala + documento\nPOST   /api/collab/rooms/:id/join           — Entrar (body: {name}) → retorna userId, color\nPOST   /api/collab/rooms/:id/update         — Atualizar doc (body: {userId, html})\nGET    /api/collab/rooms/:id/events         — SSE stream (?userId=...)\nGET    /api/collab/rooms/:id/history        — Histórico de versões\nDELETE /api/collab/rooms/:id/leave          — Sair (body: {userId})","GET    /api/prazos              — Lista todos\nPOST   /api/prazos              — Cria prazo\nPUT    /api/prazos/:id          — Atualiza\nDELETE /api/prazos/:id          — Remove\nPUT    /api/prazos/:id/status   — Marca como cumprido\nPOST   /api/prazos/fcm/token    — Registra token push\nPOST   /api/prazos/fcm/test     — Envia notificação de teste\nGET    /api/prazos/alertas      — Prazos vencendo em 48h","POST   /api/assinatura/hash         — Gera hash SHA-256\nPOST   /api/assinatura/assinar      — Envia para o provedor\nGET    /api/assinatura              — Lista documentos assinados\nGET    /api/assinatura/:id/status   — Verifica status\nDELETE /api/assinatura/:id          — Remove","GET/POST /api/pje/config\nPOST     /api/pje/auth\nGET      /api/pje/processos/:numero\nPOST     /api/pje/processos/:numero/peticionar","GET  /api/health\nGET  /api/status","POST /api/ai/stream          — Gera documento (SSE streaming)\nPOST /api/ai/refine          — Refina via chat\nPOST /api/ai/models          — Lista modelos disponíveis","GET    /api/collab/rooms\nPOST   /api/collab/rooms\nGET    /api/collab/rooms/:id\nPOST   /api/collab/rooms/:id/join\nPOST   /api/collab/rooms/:id/update\nGET    /api/collab/rooms/:id/events   (SSE)\nGET    /api/collab/rooms/:id/history\nDELETE /api/collab/rooms/:id/leave","GET/POST        /api/prazos\nPUT/DELETE      /api/prazos/:id\nPUT             /api/prazos/:id/status\nPOST            /api/prazos/fcm/token\nPOST            /api/prazos/fcm/test\nGET             /api/prazos/alertas","POST   /api/assinatura/hash\nPOST   /api/assinatura/assinar\nGET    /api/assinatura\nGET    /api/assinatura/:id/status\nDELETE /api/assinatura/:id","GET/POST /api/pje/config\nPOST     /api/pje/auth\nGET      /api/pje/processos/:numero\nPOST     /api/pje/processos/:numero/peticionar","GET/POST/PATCH/DELETE  /api/ementas\nGET/POST/PATCH/DELETE  /api/prompt-templates\nGET/POST/PATCH/DELETE  /api/doc-templates\nPOST                   /api/doc-templates/upload-docx\nGET/DELETE             /api/ai-history","POST /api/upload\nPOST /api/export/docx\nPOST /api/extra/drive-upload","POST /api/jurisprudencia/buscar    — Todos os tribunais\nPOST /api/jurisprudencia/datajud\nPOST /api/jurisprudencia/stf\nPOST /api/jurisprudencia/stj\nPOST /api/jurisprudencia/tst","GET/POST /api/settings/:key\nGET      /api/config\nPOST     /api/config/template","sk-juridico-v1.7.0-eas/\n├── mobile-eas/\n│   ├── App.tsx              ← WebView apontando ao seu servidor\n│   ├── app.json             ← Nome, versão, ícones, package name\n│   ├── eas.json             ← Perfis de build (preview/production)\n│   ├── package.json         ← Dependências Expo\n│   ├── babel.config.js\n│   └── build.sh             ← Script de build automatizado\n├── artifacts/               ← Código do servidor/frontend\n├── MANUAL.md\n└── MANUAL-EAS.md            ← Guia resumido","{\n  \"expo\": {\n    \"android\": {\n      \"package\": \"br.com.seuescritorio.skjuridico\"\n    }\n  }\n}","// Na mesma rede Wi-Fi:\nconst SERVER_URL = \"http://192.168.1.100:3000\";\n// Na internet:\nconst SERVER_URL = \"https://sk-juridico.seu-dominio.com.br\";","cd mobile-eas\nnpm install\neas login           # faça login com sua conta Expo\nbash build.sh       # build APK (ou: eas build --platform android --profile preview)","No celular:\n1. Ative \"Instalar de fontes desconhecidas\" nas Configurações\n2. Baixe o APK pelo link\n3. Toque no APK baixado para instalar","{\n  \"build\": {\n    \"preview\": { \"android\": { \"buildType\": \"apk\" } },\n    \"production\": { \"android\": { \"buildType\": \"app-bundle\" } }\n  }\n}","sk-juridico-v1.6.0-capacitor/\n├── capacitor.config.ts       ← Configuração do Capacitor (pré-configurado)\n├── package-capacitor.json    ← Dependências Capacitor\n├── scripts/\n│   └── build-apk.sh          ← Script de build automatizado\n├── artifacts/                ← Código do servidor/frontend\n├── MANUAL.md\n└── MANUAL-CAPACITOR.md       ← Guia resumido","const config: CapacitorConfig = {\n  appId: \"br.com.seuescritorio.skjuridico\",  // ← mude aqui\n  appName: \"SK Jurídico\",\n  webDir: \"artifacts/assistente-juridico/dist\",\n};","# Copie package-capacitor.json para package.json (na raiz) OU instale manualmente:\nnpm install @capacitor/android @capacitor/core @capacitor/cli","# Script automatizado:\nbash scripts/build-apk.sh\n\n# Ou manualmente:\npnpm install\npnpm --filter @workspace/assistente-juridico run build\nnpx cap sync android\nnpx cap open android","Android Studio → Build → Build Bundle(s)/APK(s) → Build APK(s)\nAPK: android/app/build/outputs/apk/debug/app-debug.apk","server: { url: \"https://sk-juridico.seu-dominio.com.br\" }","server: { url: \"http://192.168.1.100:3000\", cleartext: true }","// Deixe `server` sem a propriedade `url`\n// O Capacitor serve os arquivos dist/ localmente","sk-juridico-v1.7.0-electron/\n├── artifacts/\n│   ├── api-server/          ← Backend (compilado para dist/server.cjs)\n│   ├── assistente-juridico/ ← Frontend (compilado para dist/)\n│   └── desktop/\n│       ├── main.js          ← Processo principal Electron (pré-configurado)\n│       ├── preload.js       ← Bridge main↔renderer\n│       └── package.json     ← electron-builder configurado\n├── scripts/\n│   └── build-desktop.sh    ← Script de build automatizado\n├── MANUAL.md\n└── MANUAL-DESKTOP.md       ← Guia resumido","Electron (main.js)\n    │\n    ├── Inicia servidor Express (porta 8080)\n    │   └── LOCAL_MODE=1 — sem PostgreSQL necessário\n    │   └── Dados em: ~/Documents/SKJuridico/dados.json\n    │\n    └── Abre BrowserWindow → http://localhost:3000\n        └── Frontend servido pelo Vite (dev) ou dist/ (prod)","cd sk-juridico-v1.6.0-desktop\npnpm install\n\n# Terminal 1:\npnpm --filter @workspace/api-server run dev\n\n# Terminal 2:\npnpm --filter @workspace/assistente-juridico run dev\n\n# Terminal 3:\ncd artifacts/desktop\nnpm install\nnpm run electron","# Script automatizado (compila tudo e gera o executável):\nbash scripts/build-desktop.sh","artifacts/desktop/dist-electron/\n├── SK Jurídico Setup 1.7.0.exe     ← Windows (instalador NSIS)\n├── SK Jurídico-1.7.0.dmg            ← macOS (imagem de disco)\n└── SK Jurídico-1.7.0.AppImage       ← Linux (portátil, sem instalação)","{\n  \"build\": {\n    \"appId\": \"br.com.seuescritorio.skjuridico\",\n    \"productName\": \"SK Jurídico\"\n  }\n}","GitHub → Settings → Secrets → Actions:\nEXPO_TOKEN = token gerado com: eas whoami --auth-token","# Verificar porta em uso\nlsof -i :8080\n# Iniciar com log detalhado\nLOG_LEVEL=debug pnpm --filter @workspace/api-server run dev","psql \"$DATABASE_URL\" -c \"SELECT version();\"\n# Alternativa sem banco:\nLOCAL_MODE=1 pnpm --filter @workspace/api-server run dev","┌─────────────────────────────────────────────────────────────────┐\n│                     SK Jurídico IA v1.7.0                       │\n│                     (100% independente)                          │\n├─────────────────────────────────────────────────────────────────┤\n│                                                                  │\n│  ┌──────────────────┐    ┌──────────────────┐                   │\n│  │  Frontend React  │    │   API Express 5  │                   │\n│  │  Vite + TipTap   │◄──►│   Node.js 20+   │                   │\n│  │  Porta 3000      │    │   Porta 8080     │                   │\n│  └──────────────────┘    └────────┬─────────┘                   │\n│                                   │                              │\n│               ┌───────────────────┼──────────────────┐          │\n│               ▼                   ▼                  ▼          │\n│         PostgreSQL          Arquivo JSON         Memória        │\n│         (produção)         (LOCAL_MODE=1)      (temporário)     │\n│                                                                  │\n│  IA: Gemini / OpenAI / Groq / Perplexity / Custom               │\n│      (chaves do usuário — sem serviços externos)                 │\n└─────────────────────────────────────────────────────────────────┘","# 1. Clone o projeto\ngit clone https://github.com/seu-usuario/sk-juridico.git\ncd sk-juridico\n\n# 2. Configure as variáveis de ambiente\ncp .env.example .env\nnano .env   # edite DATABASE_URL e SESSION_SECRET\n\n# 3. Instale dependências\npnpm install\n\n# 4. Aplique as migrações do banco\npnpm --filter @workspace/db run push\n\n# 5. Inicie o sistema\nbash start-local.sh","# Ubuntu/Debian:\nsudo apt install postgresql\nsudo -u postgres psql -c \"CREATE USER sk_user WITH PASSWORD 'sk_pass';\"\nsudo -u postgres psql -c \"CREATE DATABASE sk_juridico OWNER sk_user;\"\n\n# No .env:\nDATABASE_URL=postgresql://sk_user:sk_pass@localhost:5432/sk_juridico","1. Acesse https://neon.tech e crie uma conta gratuita\n2. Crie um projeto e copie a connection string\n3. No .env: DATABASE_URL=postgresql://user:pass@ep-xxx.neon.tech/dbname?sslmode=require","# No .env:\nLOCAL_MODE=1\n# Dados salvos em: ./dados/sk_juridico_dados.json","# Instala PM2\nnpm install -g pm2\n\n# Compila a API\nBASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build\n# Compila o frontend\nBASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build\n\n# Inicia com PM2\npm2 start artifacts/api-server/dist/index.mjs \\\n  --name sk-juridico-api \\\n  --env production \\\n  -- --env PORT=8080,BASE_PATH=/api\n\n# Serve o frontend compilado (ex: nginx ou serve)\npm2 serve artifacts/assistente-juridico/dist 3000 --name sk-juridico-web --spa\n\n# Salva e configura inicialização automática\npm2 save\npm2 startup","# Dockerfile\nFROM node:20-alpine\nRUN npm install -g pnpm\nWORKDIR /app\nCOPY . .\nRUN pnpm install --frozen-lockfile\nRUN BASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build\n\nEXPOSE 8080\nENV PORT=8080 BASE_PATH=/api NODE_ENV=production\nCMD [\"node\", \"artifacts/api-server/dist/index.mjs\"]","# Build e inicialização\ndocker build -t sk-juridico .\ndocker run -d \\\n  -p 8080:8080 \\\n  -e DATABASE_URL=\"postgresql://...\" \\\n  -e SESSION_SECRET=\"sua-chave-secreta\" \\\n  --name sk-juridico \\\n  sk-juridico","# Passo 1: Suba o servidor (VPS ou rede local)\nbash start-local.sh\n\n# Passo 2: Configure a URL no capacitor.config.ts\nexport SERVER_URL=https://sk-juridico.seu-dominio.com.br\n# ou em rede local: export SERVER_URL=http://192.168.1.100:8080\n\n# Passo 3: Compile o frontend para assets estáticos\nBASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build\n\n# Passo 4: Sincronize com o Android Studio\nnpm install -g @capacitor/cli\nnpx cap add android   # só na primeira vez\nnpx cap sync android\n\n# Passo 5: Gere o APK\nnpx cap open android\n# Android Studio → Build → Generate Signed APK","#!/usr/bin/env bash\n# ════════════════════════════════════════════════════════════════\n# SK Jurídico IA v1.7.0 — Setup Mobile Completo (independente)\n# Execute: bash setup-mobile-completo.sh\n# Sem Replit. Sem serviços externos. 100% seu.\n# ════════════════════════════════════════════════════════════════\n\nset -e\n\n# 1. Dependências globais\nnpm install -g pnpm @capacitor/cli @expo/eas-cli\n\n# 2. Instala dependências do projeto\npnpm install\n\n# 3. Configura banco (ajuste conforme sua instalação)\n# Para modo sem banco: adicione LOCAL_MODE=1 no .env\npnpm --filter @workspace/db run push 2>/dev/null || true\n\n# 4. Compila tudo\nBASE_PATH=/api PORT=8080 pnpm --filter @workspace/api-server run build\nBASE_PATH=/ PORT=3000 pnpm --filter @workspace/assistente-juridico run build\n\n# 5. Configura Capacitor\nexport SERVER_URL=\"${SERVER_URL:-http://$(hostname -I | awk '{print $1}'):8080}\"\nnpx cap add android 2>/dev/null || true\nnpx cap sync android\n\n# 6. Inicia o servidor (para testes na rede local)\nPORT=8080 BASE_PATH=/api NODE_ENV=production \\\n  node artifacts/api-server/dist/index.mjs &\n\necho \"\"\necho \"════════════════════════════════════════════════\"\necho \"  Setup concluído!\"\necho \"  API:      http://localhost:8080/api\"\necho \"  Frontend: http://localhost:3000\"\necho \"  APK:      npx cap open android\"\necho \"            → Build → Generate Signed APK\"\necho \"  SERVER_URL configurado: $SERVER_URL\"\necho \"════════════════════════════════════════════════\"","# No .env\nGEMINI_API_KEY=AIza...        # Google Gemini (gratuito)\nOPENAI_API_KEY=sk-...         # OpenAI GPT-4\nGROQ_API_KEY=gsk_...          # Groq (gratuito com limites)\nPERPLEXITY_API_KEY=pplx-...   # Perplexity\nCUSTOM_API_KEY=...            # Qualquer provedor compatível com OpenAI\nCUSTOM_API_URL=https://...    # URL base do provedor\nCUSTOM_API_MODEL=...          # Modelo a usar"];var EMB=window.parent!==window;if(!EMB)document.querySelectorAll(".so-app").forEach(function(b){b.remove()});function marca(b,t){var a=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=a},1400)}function copiar(t,b){if(EMB){parent.postMessage({sk:"md",acao:"copiar",texto:t},"*");marca(b,"✔ Copiado");return}navigator.clipboard.writeText(t).then(function(){marca(b,"✔ Copiado")},function(){var r=document.createRange();r.selectNodeContents(b.closest(".bloco").querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r);marca(b,"Selecionado")})}document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.copiar!=null)copiar(B[+b.dataset.copiar],b);if(b.dataset.rodar!=null){parent.postMessage({sk:"md",acao:"rodar",texto:B[+b.dataset.rodar]},"*");marca(b,"✔ Mandado")}if(b.id==="md-baixar")parent.postMessage({sk:"md",acao:"baixar"},"*");if(b.id==="md-todos"){var t=B.join("\n\n");copiar(t,b)}});</script></body></html>
